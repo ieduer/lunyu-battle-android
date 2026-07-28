@@ -1,0 +1,41 @@
+{
+  "name": "lunyu-battle-android",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "義戰論語 Android — a game-based learning app for the Analects of Confucius",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check:data": "node scripts/validate-game-data.mjs",
+    "check:bank": "node scripts/validate-bank.mjs",
+    "check:learning-manifest": "node scripts/build-learning-manifest.mjs --check",
+    "build": "npm run check:data && npm run check:bank && npm run check:learning-manifest && tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "sync": "npm run build && cap sync android",
+    "android:open": "cap open android",
+    "android:debug": "npm run sync && cd android && ./gradlew assembleDebug",
+    "android:release": "npm run sync && cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.4",
+    "@capacitor/app": "^7.1.0",
+    "@capacitor/core": "^7.4.4",
+    "@capacitor/haptics": "^7.0.2",
+    "@capacitor/network": "^7.0.2",
+    "@capacitor/preferences": "^7.0.2",
+    "@capacitor/splash-screen": "^7.0.3",
+    "@capacitor/status-bar": "^7.0.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "framer-motion": "^12.40.0",
+    "lucide-react": "1.17.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "vite": "^8.1.5"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.4",
+    "@types/react": "19.2.15",
+    "@types/react-dom": "19.2.3",
+    "typescript": "6.0.3"
+  }
+}

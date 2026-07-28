@@ -1,0 +1,13 @@
+@import "./tokens.css";
+@import "./themes.css";
+@import "./base.css";
+@import "./shell.css";
+@import "./arena.css";
+@import "./cards.css";
+@import "./challenge.css";
+@import "./panels.css";
+@import "./fx.css";
+@import "./layout.css";
+@import "./views.css";
+
+/* Keep Vite's CSS graph fresh after generated card-surface fixes. */

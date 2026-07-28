@@ -1,0 +1,39 @@
+MIT License
+
+Copyright (c) 2026 孫玉磊 / 北京大學附屬中學
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+NOTE ON THE SOURCE TEXTS
+
+The text of 《論語》 (the Analects of Confucius) is a classical Chinese work in
+the public domain.
+
+The modern Chinese translation and the textual notes carried in
+src/data/dialogues.json are from 楊伯峻《論語譯注》(中華書局). They are included
+here for non-commercial classroom study at 北京大學附屬中學 and remain the
+rights of their author and publisher. They are NOT covered by the MIT licence
+above. Anyone redistributing this software commercially, or outside an
+educational context, should remove or replace that material.
+
+The authored question bank (src/data/bank/), the concept and figure taxonomies
+(src/data/concepts.ts, src/data/figures.ts), and all explanatory writing in
+this repository are original to this project and are covered by the MIT licence.

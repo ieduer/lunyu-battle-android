@@ -1,0 +1,177 @@
+/* Color schemes — override accent / haze / seal tokens. Gate tones + virtues stay
+ * semantic. Default 墨夜 lives in tokens.css (:root); these are the variants. */
+
+[data-theme="zhuge"] {
+  --gold: #e3a866;
+  --gold-bright: #f6c98a;
+  --gold-deep: #9a5a36;
+  --gold-line: rgba(216, 130, 90, 0.42);
+  --gold-line-soft: rgba(216, 130, 90, 0.2);
+  --haze: rgba(196, 118, 88, 0.18);
+  --seal: #c2452f;
+  --seal-deep: #7e261c;
+}
+
+[data-theme="qingci"] {
+  --gold: #a8c6b0;
+  --gold-bright: #cfe6d4;
+  --gold-deep: #5d8a78;
+  --gold-line: rgba(120, 182, 162, 0.36);
+  --gold-line-soft: rgba(120, 182, 162, 0.18);
+  --haze: rgba(108, 182, 176, 0.16);
+  --seal: #3f8f73;
+  --seal-deep: #245247;
+}
+
+[data-theme="zhulu"] {
+  --gold: #c4d488;
+  --gold-bright: #e4efb2;
+  --gold-deep: #6f8a3a;
+  --gold-line: rgba(150, 192, 110, 0.36);
+  --gold-line-soft: rgba(150, 192, 110, 0.18);
+  --haze: rgba(150, 202, 120, 0.16);
+  --seal: #6f8f2f;
+  --seal-deep: #44551c;
+}
+
+[data-theme="xuanzhi"] {
+  --void: #15110b;
+  --ink-900: rgba(30, 25, 18, 0.92);
+  --ink-800: rgba(40, 34, 25, 0.88);
+  --ink-700: rgba(52, 44, 33, 0.84);
+  --glass: rgba(54, 47, 35, 0.62);
+  --glass-soft: rgba(70, 60, 45, 0.5);
+  --gold: #c79a52;
+  --gold-bright: #e8c486;
+  --gold-deep: #8a6a2e;
+  --gold-line: rgba(184, 152, 92, 0.46);
+  --gold-line-soft: rgba(184, 152, 92, 0.24);
+  --haze: rgba(232, 212, 170, 0.2);
+  --text: #f3ecda;
+  --text-strong: #fdf6e4;
+  --muted: #c6b693;
+  --faint: #9c8c6c;
+}
+
+[data-theme="chenxi"],
+[data-theme="bairi"],
+[data-theme="songfeng"],
+[data-theme="chunxing"],
+[data-theme="qingchuan"],
+[data-theme="qiuguang"] {
+  color-scheme: light;
+  --void: #e8dcc4;
+  --ink-900: rgba(252, 246, 231, 0.93);
+  --ink-800: rgba(244, 235, 213, 0.88);
+  --ink-700: rgba(234, 222, 197, 0.82);
+  --ink-600: rgba(220, 206, 177, 0.76);
+  --glass: rgba(255, 249, 234, 0.72);
+  --glass-soft: rgba(255, 247, 225, 0.88);
+  --paper: #f1e0bb;
+  --paper-2: #dfc694;
+  --paper-deep: #2a2014;
+  --text: #3b3122;
+  --text-strong: #21180f;
+  --muted: #6f6149;
+  --faint: #8a7a5f;
+  --gold-line: rgba(138, 106, 55, 0.38);
+  --gold-line-soft: rgba(138, 106, 55, 0.2);
+  --shadow-2: 0 8px 22px rgba(90, 66, 32, 0.2);
+  --shadow-3: 0 18px 48px rgba(90, 66, 32, 0.28);
+}
+
+[data-theme="chenxi"] {
+  --gold: #c78b44;
+  --gold-bright: #f2bd73;
+  --gold-deep: #8f6125;
+  --haze: rgba(246, 185, 112, 0.22);
+  --seal: #bf5437;
+  --seal-deep: #7e2e20;
+}
+
+[data-theme="bairi"] {
+  --gold: #b68b43;
+  --gold-bright: #e4bf72;
+  --gold-deep: #7a5b25;
+  --haze: rgba(122, 178, 218, 0.24);
+  --seal: #3f78a7;
+  --seal-deep: #234762;
+}
+
+[data-theme="songfeng"] {
+  --gold: #9a9f46;
+  --gold-bright: #cbd06f;
+  --gold-deep: #67702e;
+  --haze: rgba(126, 172, 108, 0.24);
+  --seal: #5a8f54;
+  --seal-deep: #31552d;
+}
+
+[data-theme="chunxing"] {
+  --gold: #b88465;
+  --gold-bright: #e3ad8f;
+  --gold-deep: #81513a;
+  --haze: rgba(238, 150, 142, 0.22);
+  --seal: #bd6e6d;
+  --seal-deep: #7a3d42;
+}
+
+[data-theme="qingchuan"] {
+  --gold: #b7954f;
+  --gold-bright: #e1c16f;
+  --gold-deep: #70582a;
+  --haze: rgba(112, 181, 224, 0.26);
+  --seal: #3e7ca7;
+  --seal-deep: #214b69;
+}
+
+[data-theme="qiuguang"] {
+  --gold: #bd8646;
+  --gold-bright: #edbd72;
+  --gold-deep: #845326;
+  --haze: rgba(220, 155, 78, 0.24);
+  --seal: #b75e36;
+  --seal-deep: #73331f;
+}
+
+[data-theme="chenxi"] body,
+[data-theme="bairi"] body,
+[data-theme="songfeng"] body,
+[data-theme="chunxing"] body,
+[data-theme="qingchuan"] body,
+[data-theme="qiuguang"] body {
+  background-image:
+    radial-gradient(90% 58% at 50% 0%, var(--haze), transparent 58%),
+    linear-gradient(180deg, rgba(255, 247, 224, 0.34), rgba(248, 237, 210, 0.66)),
+    url("/assets/art/arena-background.webp");
+  background-size: cover, cover, cover;
+  background-position: center top, center, center 18%;
+  background-attachment: fixed, fixed, fixed;
+}
+
+[data-theme="chenxi"] body::before,
+[data-theme="bairi"] body::before,
+[data-theme="songfeng"] body::before,
+[data-theme="chunxing"] body::before,
+[data-theme="qingchuan"] body::before,
+[data-theme="qiuguang"] body::before {
+  background: radial-gradient(46% 30% at 50% 6%, rgba(255, 244, 210, 0.2), transparent 70%);
+}
+
+[data-theme="chenxi"] .topbar,
+[data-theme="bairi"] .topbar,
+[data-theme="songfeng"] .topbar,
+[data-theme="chunxing"] .topbar,
+[data-theme="qingchuan"] .topbar,
+[data-theme="qiuguang"] .topbar {
+  background: linear-gradient(180deg, rgba(255, 249, 234, 0.94), rgba(246, 236, 212, 0.78));
+}
+
+[data-theme="chenxi"] .settings-pop,
+[data-theme="bairi"] .settings-pop,
+[data-theme="songfeng"] .settings-pop,
+[data-theme="chunxing"] .settings-pop,
+[data-theme="qingchuan"] .settings-pop,
+[data-theme="qiuguang"] .settings-pop {
+  background: linear-gradient(180deg, rgba(255, 249, 234, 0.98), rgba(246, 236, 212, 0.96));
+}

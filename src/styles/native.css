@@ -1,0 +1,170 @@
+/* Android-specific layer.
+   Loaded last so it wins over the shared web styles. Everything here is
+   gated on [data-native="true"] except the touch-target and tablet rules,
+   which improve the browser build too. */
+
+/* ---- touch ---------------------------------------------------------------- */
+
+html[data-native="true"] {
+  /* No text selection or callouts inside a game surface — long-press should
+     never pop a "Copy / Web Search" bar over an answer. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Original text and 楊伯峻's notes stay selectable: students copy passages. */
+html[data-native="true"] .ch-context,
+html[data-native="true"] .evi-block,
+html[data-native="true"] .quote-text,
+html[data-native="true"] .sheet-gist,
+html[data-native="true"] .sheet-pitfall {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+html[data-native="true"] body {
+  /* Kill the WebView's overscroll glow and rubber-banding of the whole page;
+     individual scroll containers keep their own. */
+  overscroll-behavior: none;
+}
+
+/* Android's Material guidance is a 48dp minimum. The web build's 46px
+   buttons are just under it, and answer options are the most-tapped
+   surface in the app. */
+html[data-native="true"] .opt {
+  min-height: 56px;
+  padding-top: 13px;
+  padding-bottom: 13px;
+}
+
+html[data-native="true"] .tabbar button,
+html[data-native="true"] .quick-row button,
+html[data-native="true"] .me-actions button,
+html[data-native="true"] .tabs button,
+html[data-native="true"] .sheet-cta,
+html[data-native="true"] .path-cta {
+  min-height: 48px;
+}
+
+html[data-native="true"] .chapter-cell {
+  min-height: 70px;
+}
+
+html[data-native="true"] .node {
+  min-height: 92px;
+}
+
+/* Press states matter more than hover on touch: nothing else confirms the tap. */
+html[data-native="true"] .opt:active:not(:disabled),
+html[data-native="true"] .goal-card:active,
+html[data-native="true"] .chapter-cell:active,
+html[data-native="true"] .node:active,
+html[data-native="true"] .figure-row:active {
+  transform: scale(0.985);
+  filter: brightness(1.15);
+}
+
+/* ---- system insets -------------------------------------------------------- */
+
+html[data-native="true"] .topbar {
+  padding-top: calc(8px + env(safe-area-inset-top, 0px));
+}
+
+html[data-native="true"] .tabbar {
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+}
+
+html[data-native="true"] .sheet {
+  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ---- tablet: two panes ---------------------------------------------------- */
+
+/* On a 7"+ screen the arena has room for the passage and the evidence side by
+   side, so 楊伯峻's notes stop being a drawer you have to remember to open. */
+html[data-large="true"] .arena {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  gap: 14px;
+  padding: 14px 16px 140px;
+}
+
+html[data-large="true"] .rail.left {
+  display: none; /* reachable from 學程 and 圖譜; the pane is worth more */
+}
+
+html[data-large="true"] .rail.right {
+  position: static;
+  display: flex;
+  height: auto;
+  max-height: none;
+  transform: none;
+  width: auto;
+}
+
+html[data-large="true"] .duelbar button:first-child {
+  display: none; /* 牌組 lives in the tab bar on a tablet */
+}
+
+html[data-large="true"] .view {
+  width: min(880px, 100%);
+}
+
+html[data-large="true"] .node-grid {
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}
+
+html[data-large="true"] .chapter-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+html[data-large="true"] .ach-grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+/* ---- performance ---------------------------------------------------------- */
+
+/* background-attachment: fixed forces a full-screen repaint on every scroll
+   frame in an Android WebView. It is the single biggest scroll cost in the
+   app and buys nothing on a phone-sized viewport. */
+html[data-native="true"] body {
+  background-attachment: scroll, scroll, scroll, scroll;
+}
+
+/* backdrop-filter on the bars is expensive on mid-range GPUs; the bars sit on
+   a near-opaque background anyway. */
+html[data-native="true"] .tabbar,
+html[data-native="true"] .duelbar {
+  backdrop-filter: none;
+  background: var(--ink-900);
+}
+
+/* Respect the system setting rather than shipping our own toggle. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-native="true"] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---- offline notice ------------------------------------------------------- */
+
+.offline-chip {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 99px;
+  border: 1px solid var(--gold-line-soft);
+  background: var(--ink-900);
+  color: var(--text-dim);
+  font-size: 12px;
+  pointer-events: none;
+}

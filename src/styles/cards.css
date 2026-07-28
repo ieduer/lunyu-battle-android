@@ -1,0 +1,402 @@
+.cardzone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.cardhand {
+  perspective: 1200px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+.gatecard {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  padding: 0;
+  aspect-ratio: 360 / 540;
+  text-align: center;
+  color: var(--paper-deep);
+  background: center / 100% 100% no-repeat;
+  transition: filter var(--t) var(--ease), transform var(--t-fast) var(--ease);
+  will-change: transform, filter;
+  isolation: isolate;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.42));
+}
+.gatecard::before,
+.gatecard::after {
+  content: "";
+  position: absolute;
+  inset: 7.5% 10%;
+  pointer-events: none;
+  border-radius: 9px;
+  z-index: 1;
+}
+.gatecard::before {
+  background:
+    radial-gradient(80% 50% at 50% 10%, color-mix(in srgb, var(--tone) 22%, transparent), transparent 60%),
+    linear-gradient(115deg, transparent 40%, rgba(255, 248, 216, 0.42) 49%, transparent 58%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 240% 100%;
+  background-position: 0 0, -70% 0;
+  mix-blend-mode: screen;
+  opacity: 0.6;
+  animation: cardSheen 6.5s var(--ease) infinite;
+}
+.cardhand .gatecard:nth-child(2)::before {
+  animation-delay: 1.6s;
+}
+.cardhand .gatecard:nth-child(3)::before {
+  animation-delay: 3.2s;
+}
+.cardhand .gatecard:nth-child(4)::before {
+  animation-delay: 4.8s;
+}
+@keyframes cardSheen {
+  0% {
+    background-position: 0 0, -70% 0;
+  }
+  20%,
+  100% {
+    background-position: 0 0, 170% 0;
+  }
+}
+.gatecard::after {
+  inset: 8.5% 12% 9.5%;
+  background:
+    linear-gradient(180deg, rgba(255, 244, 210, 0.18), transparent 16% 78%, rgba(0, 0, 0, 0.22)),
+    radial-gradient(120% 80% at 50% 105%, color-mix(in srgb, var(--tone-deep) 24%, transparent), transparent 58%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 210, 0.18),
+    inset 0 -14px 18px rgba(0, 0, 0, 0.18);
+  opacity: 0.7;
+}
+.gatecard.tone-meaning {
+  background-image: url("/assets/art/tactic-card-green.png");
+}
+/* 辨誤 — the shipped red art was a different, rougher frame than the other
+ * three. We recolour the matching emerald frame to cinnabar with a `color`
+ * blend (keeps the metalwork luminance, swaps only the hue) so all four cards
+ * share one museum-grade design.
+ *
+ * The two solid recolour layers are opaque and fill the WHOLE card box — including
+ * the PNG's transparent margins outside the frame silhouette. That printed an extra
+ * cinnabar rectangle around the card (a red "一圈" most obvious along the bottom) that
+ * the green/blue/gold cards never show, since they paint their art straight onto the
+ * transparent box. Clip the box back to the frame with the same art as an alpha mask
+ * so the margins stay transparent — and the drop-shadow now traces the card, not a
+ * rectangle, matching the other three. */
+.gatecard.tone-misread {
+  background-image:
+    linear-gradient(rgba(28, 7, 4, 0.3), rgba(28, 7, 4, 0.3)),
+    linear-gradient(#a23c2c, #a23c2c),
+    url("/assets/art/tactic-card-green.png");
+  background-blend-mode: multiply, color, normal;
+  -webkit-mask-image: url("/assets/art/tactic-card-green.png");
+  mask-image: url("/assets/art/tactic-card-green.png");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.gatecard.tone-context {
+  background-image: url("/assets/art/tactic-card-blue.png");
+}
+.gatecard.tone-recall {
+  background-image: url("/assets/art/tactic-card-gold.png");
+}
+.gatecard:not(.broken):hover {
+  transform: translateY(-3px) rotateX(4deg);
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.58))
+    drop-shadow(0 0 9px color-mix(in srgb, var(--tone) 60%, transparent)) brightness(1.04);
+}
+.gatecard.active {
+  filter: drop-shadow(0 0 18px var(--tone)) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5)) brightness(1.08);
+  animation: relicBreath 1.8s var(--ease) infinite;
+}
+.gatecard.broken {
+  filter: grayscale(0.72) brightness(0.6);
+  cursor: default;
+}
+
+.gc-cost {
+  position: absolute;
+  top: 11.5%;
+  right: 17.5%;
+  display: inline-flex;
+  justify-content: flex-end;
+  gap: max(1px, 1.1cqw);
+  color: var(--azure);
+  filter: drop-shadow(0 0 4px rgba(108, 182, 240, 0.5));
+}
+.gc-cost svg {
+  width: clamp(7px, 6.8cqw, 12px);
+  height: clamp(7px, 6.8cqw, 12px);
+}
+.gc-art {
+  position: absolute;
+  left: 38%;
+  top: 35.5%;
+  display: grid;
+  place-items: center;
+  width: 24%;
+  aspect-ratio: 1;
+  font-size: clamp(19px, 16cqw, 31px);
+  color: #fffaf0;
+  z-index: 2;
+  border-radius: 50%;
+  /* glassy enamel seal-token over the parchment */
+  background:
+    radial-gradient(circle at 37% 25%, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0) 38%),
+    radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--tone) 30%, #000), transparent 56%),
+    radial-gradient(circle at 50% 44%, color-mix(in srgb, var(--tone) 96%, #fff), color-mix(in srgb, var(--tone) 48%, #000) 80%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.5),
+    inset 0 -7px 11px rgba(0, 0, 0, 0.36),
+    0 0 0 2px var(--bronze-2),
+    0 0 0 3px rgba(68, 48, 18, 0.7),
+    0 5px 11px rgba(0, 0, 0, 0.45),
+    0 0 14px color-mix(in srgb, var(--tone) 44%, transparent);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 0 7px color-mix(in srgb, var(--tone) 52%, transparent);
+  overflow: hidden;
+}
+/* travelling glint on the seal-token */
+.gc-art::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background: linear-gradient(116deg, transparent 40%, rgba(255, 255, 255, 0.6) 50%, transparent 60%);
+  mix-blend-mode: screen;
+  transform: translateX(-130%);
+  animation: gemGlint 6.5s var(--ease) infinite;
+}
+.cardhand .gatecard:nth-child(2) .gc-art::after { animation-delay: 1.6s; }
+.cardhand .gatecard:nth-child(3) .gc-art::after { animation-delay: 3.2s; }
+.cardhand .gatecard:nth-child(4) .gc-art::after { animation-delay: 4.8s; }
+.gc-label {
+  font-size: var(--fz-lg);
+  letter-spacing: 0.18em;
+  color: var(--text-strong);
+}
+.gc-desc {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+  min-height: 2.9em;
+}
+.gc-foot {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 72.2%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 7.2%;
+  padding: 0 4.5%;
+  box-sizing: border-box;
+  z-index: 2;
+  overflow: hidden;
+  font-size: clamp(8px, 6.9cqw, 12px);
+  letter-spacing: 0.04em;
+  color: var(--paper-deep);
+  border-radius: 5px;
+  background: rgba(250, 240, 214, 0.98);
+  box-shadow:
+    inset 0 0 0 1px rgba(119, 82, 38, 0.36),
+    0 1px 4px rgba(72, 43, 20, 0.18);
+  white-space: nowrap;
+}
+.gc-foot strong {
+  color: var(--tone-deep);
+  font-size: 1.12em;
+}
+.gatecard.broken .gc-foot {
+  color: var(--jade-deep);
+}
+.gc-ribbon {
+  position: absolute;
+  top: 10px;
+  left: -1px;
+  padding: 2px 9px 2px 7px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--void);
+  background: linear-gradient(160deg, var(--gold-bright), var(--gold-deep));
+  border-radius: 0 var(--r-pill) var(--r-pill) 0;
+  box-shadow: var(--shadow-1);
+}
+
+/* ---------------- mana + end turn ---------------- */
+.manabar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  background:
+    linear-gradient(180deg, rgba(255, 244, 210, 0.08), rgba(0, 0, 0, 0.16)),
+    var(--glass);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 210, 0.12),
+    inset 0 -8px 14px rgba(0, 0, 0, 0.18),
+    var(--rim);
+}
+.mana-orbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.orb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.46));
+  box-shadow:
+    inset 0 0 0 1px rgba(108, 182, 240, 0.35),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.38);
+  transition: background var(--t), box-shadow var(--t);
+}
+.orb.full {
+  background: radial-gradient(circle at 35% 30%, #cdeaff, var(--azure) 55%, var(--azure-deep));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.22),
+    0 0 12px rgba(108, 182, 240, 0.78);
+  animation: relicBreath 2.4s var(--ease) infinite;
+}
+.mana-label {
+  margin-left: 8px;
+  font-size: var(--fz-xs);
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.endturn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  font-size: var(--fz-sm);
+  color: var(--text);
+  border-radius: var(--r-pill);
+  background:
+    linear-gradient(180deg, rgba(255, 244, 210, 0.08), rgba(0, 0, 0, 0.16)),
+    var(--glass-soft);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 210, 0.12),
+    var(--rim);
+  transition: background var(--t-fast), transform var(--t-fast);
+}
+.endturn:hover {
+  background: rgba(40, 56, 49, 0.6);
+  transform: translateY(-1px);
+}
+.endturn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.endturn-label {
+  white-space: nowrap;
+}
+
+/* ---- richer card content (combat v2, parchment) ---- */
+.gc-name {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 18.2%;
+  display: grid;
+  place-items: center;
+  height: 6.8%;
+  box-sizing: border-box;
+  z-index: 3;
+  overflow: hidden;
+  padding: 0 5%;
+  font-size: clamp(9px, 7.4cqw, 14px);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  color: var(--paper-deep);
+  white-space: nowrap;
+  border-radius: 5px;
+  background: rgba(250, 240, 214, 0.98);
+  box-shadow:
+    inset 0 0 0 1px rgba(119, 82, 38, 0.28),
+    0 1px 3px rgba(72, 43, 20, 0.12);
+  text-shadow: 0 1px 0 rgba(255, 247, 225, 0.65);
+}
+.gc-tag {
+  position: absolute;
+  left: 36%;
+  right: 36%;
+  top: 27.1%;
+  display: grid;
+  place-items: center;
+  height: 5.5%;
+  box-sizing: border-box;
+  z-index: 3;
+  overflow: hidden;
+  font-size: clamp(8px, 6.5cqw, 11px);
+  line-height: 1;
+  letter-spacing: 0.2em;
+  color: var(--tone-deep);
+  padding: 0 4%;
+  border-radius: var(--r-pill);
+  background: rgba(250, 240, 214, 0.98);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone-deep) 55%, transparent);
+}
+.gc-effect {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 55.1%;
+  display: grid;
+  place-items: center;
+  height: 8.8%;
+  box-sizing: border-box;
+  z-index: 3;
+  padding: 0 4%;
+  overflow: hidden;
+  font-size: clamp(8px, 5.8cqw, 11px);
+  line-height: 1.05;
+  color: rgba(42, 32, 20, 0.82);
+  text-wrap: balance;
+  border-radius: 5px;
+  background: rgba(250, 240, 214, 0.98);
+  box-shadow:
+    inset 0 0 0 1px rgba(119, 82, 38, 0.22),
+    0 1px 3px rgba(72, 43, 20, 0.12);
+}
+.gc-cond {
+  position: absolute;
+  left: 23%;
+  right: 23%;
+  top: 63.8%;
+  display: grid;
+  place-items: center;
+  height: 7.2%;
+  box-sizing: border-box;
+  z-index: 3;
+  padding: 0 4%;
+  overflow: hidden;
+  font-size: clamp(7px, 5.1cqw, 9px);
+  line-height: 1;
+  color: var(--amber-deep);
+  text-wrap: balance;
+  border-radius: 5px;
+  background: rgba(250, 240, 214, 0.98);
+  box-shadow:
+    inset 0 0 0 1px rgba(122, 90, 32, 0.22),
+    0 1px 3px rgba(72, 43, 20, 0.12);
+}
+.gc-foot em {
+  font-style: normal;
+  margin-left: 0.35em;
+  color: var(--tone-deep);
+}

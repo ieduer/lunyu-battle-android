@@ -1,0 +1,993 @@
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--r-lg);
+  background:
+    linear-gradient(145deg, rgba(255, 239, 190, 0.08), transparent 34%),
+    radial-gradient(120% 80% at 50% 0%, rgba(228, 186, 105, 0.08), transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--glass) 92%, #fff 8%), var(--ink-800));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 237, 184, 0.16),
+    inset 0 -18px 30px rgba(0, 0, 0, 0.22),
+    var(--rim),
+    var(--shadow-2);
+  overflow: hidden;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, transparent, rgba(228, 186, 105, 0.08), transparent),
+    radial-gradient(60% 20% at 50% 0%, rgba(255, 244, 205, 0.1), transparent 70%);
+  opacity: 0.9;
+}
+/* gilt-bronze nameplate — a dark engraved plaque that reads on any theme */
+.panel-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) 0;
+  padding: 11px var(--space-4) 13px;
+  font-size: var(--fz-sm);
+  letter-spacing: 0.18em;
+  color: var(--bronze-hi);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6), 0 0 10px rgba(228, 186, 105, 0.22);
+  border-bottom: 1px solid rgba(176, 140, 74, 0.5);
+  background:
+    radial-gradient(120% 100% at 12% 0%, rgba(240, 215, 154, 0.16), transparent 55%),
+    var(--bronze-face);
+  box-shadow: var(--bronze-bevel);
+}
+.panel-title svg {
+  color: var(--bronze-1);
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.5));
+}
+/* 回紋 meander running along the foot of the plaque */
+.panel-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 7px;
+  background: var(--fret-gold) repeat-x left center / auto 14px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.panel-title strong {
+  margin-left: auto;
+  color: var(--bronze-hi);
+  font-size: var(--fz-md);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6), 0 0 12px rgba(228, 186, 105, 0.45);
+}
+
+.meter {
+  position: relative;
+  display: block;
+  height: 9px;
+  border-radius: var(--r-pill);
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.62), rgba(255, 244, 210, 0.06)),
+    rgba(0, 0, 0, 0.44);
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.72),
+    inset 0 -1px 0 rgba(255, 244, 210, 0.08),
+    0 1px 0 rgba(255, 244, 210, 0.06);
+}
+.meter b {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.44), transparent 48%),
+    linear-gradient(90deg, var(--gold-deep), var(--gold-bright));
+  box-shadow: 0 0 14px rgba(228, 186, 105, 0.48);
+  transition: width var(--t-slow) var(--ease);
+}
+
+/* ---------------- virtues ---------------- */
+.virtue-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.mastery-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 3px;
+}
+.mastery-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  font-size: var(--fz-xs);
+  letter-spacing: 0.14em;
+  color: var(--bronze-hi);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+  border-radius: var(--r-md);
+  background: var(--bronze-face);
+  box-shadow: var(--bronze-bevel);
+}
+.mastery-title svg {
+  color: var(--bronze-1);
+}
+.mastery-title strong {
+  margin-left: auto;
+  color: var(--bronze-hi);
+  font-variant-numeric: tabular-nums;
+}
+/* 五德 — domed enamel/jade cabochons in gilt-bronze mounts (constant material,
+ * so the gem colour reads on any theme). A specular glint sweeps each gem on a
+ * staggered loop for a living, jewelled feel. */
+.virtue-gem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-height: 90px;
+  padding: 12px 3px 9px;
+  border-radius: 11px;
+  background:
+    radial-gradient(92% 66% at 50% 6%, color-mix(in srgb, var(--vg) 30%, transparent), transparent 60%),
+    var(--cloud-qi),
+    linear-gradient(180deg, #33271a 0%, #20160d 60%, #160d08 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 196, 0.26),
+    inset 0 0 0 1px rgba(176, 140, 74, 0.4),
+    inset 0 -9px 14px rgba(0, 0, 0, 0.5),
+    0 6px 13px rgba(0, 0, 0, 0.4);
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast), filter var(--t-fast);
+  animation: relicBreath 4.8s var(--ease) infinite;
+}
+.virtue-gem::before {
+  content: "";
+  position: absolute;
+  inset: 6px 8px auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--vg) 78%, #fff), transparent);
+  opacity: 0.62;
+}
+.virtue-gem:hover {
+  transform: translateY(-4px) rotateX(5deg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 196, 0.32),
+    inset 0 0 0 1px color-mix(in srgb, var(--vg) 56%, rgba(176, 140, 74, 0.5)),
+    inset 0 -9px 14px rgba(0, 0, 0, 0.44),
+    0 15px 26px rgba(0, 0, 0, 0.48),
+    0 0 22px color-mix(in srgb, var(--vg) 52%, transparent);
+}
+.virtue-gem .vg-glyph {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: 21px;
+  color: #fffaf0;
+  border-radius: 50%;
+  /* glassy enamel dome: top sheen, base shadow, saturated core */
+  background:
+    radial-gradient(circle at 37% 25%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 38%),
+    radial-gradient(circle at 50% 118%, color-mix(in srgb, var(--vg) 28%, #000), transparent 58%),
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--vg) 96%, #fff), color-mix(in srgb, var(--vg) 52%, #000) 78%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.5),
+    inset 0 -7px 11px rgba(0, 0, 0, 0.42),
+    0 0 0 2px var(--bronze-2),
+    0 0 0 3px var(--bronze-4),
+    0 4px 9px rgba(0, 0, 0, 0.46),
+    0 0 14px color-mix(in srgb, var(--vg) 46%, transparent);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 7px color-mix(in srgb, var(--vg) 55%, transparent);
+  overflow: hidden;
+}
+/* travelling specular glint across the cabochon */
+.virtue-gem .vg-glyph::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(116deg, transparent 38%, rgba(255, 255, 255, 0.6) 49%, transparent 60%);
+  mix-blend-mode: screen;
+  transform: translateX(-130%);
+  animation: gemGlint 5.4s var(--ease) infinite;
+}
+.virtue-gem:nth-child(1) .vg-glyph::after { animation-delay: 0s; }
+.virtue-gem:nth-child(2) .vg-glyph::after { animation-delay: 0.7s; }
+.virtue-gem:nth-child(3) .vg-glyph::after { animation-delay: 1.4s; }
+.virtue-gem:nth-child(4) .vg-glyph::after { animation-delay: 2.1s; }
+.virtue-gem:nth-child(5) .vg-glyph::after { animation-delay: 2.8s; }
+.virtue-gem:nth-child(2) { animation-delay: -1s; }
+.virtue-gem:nth-child(3) { animation-delay: -2s; }
+.virtue-gem:nth-child(4) { animation-delay: -3s; }
+.virtue-gem:nth-child(5) { animation-delay: -4s; }
+.virtue-gem .vg-val {
+  font-size: var(--fz-sm);
+  color: var(--bronze-hi);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+.v-ren {
+  --vg: #e0674e;
+}
+.v-li {
+  --vg: #6cb6f0;
+}
+.v-zhi {
+  --vg: #74d59c;
+}
+.v-xin {
+  --vg: #ecc06a;
+}
+.v-yong {
+  --vg: #c69be6;
+}
+@keyframes gemGlint {
+  0% {
+    transform: translateX(-130%);
+  }
+  26%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+/* ---------------- chapter map · 漢漆鎏金簡牘 ----------------
+ * Each book is a black-lacquer name-slip with gilt engraving. The lacquer
+ * material is constant across colour themes, so the tiles read identically on
+ * dark and light skins (the previous hardcoded dark fill went invisible under
+ * light themes). A faint 篇次 ordinal (一…二十) sits in the corner like a slip
+ * number; a per-book accent tints the glow, meter and gem. */
+.chapter-all {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 16px;
+  font-size: var(--fz-md);
+  letter-spacing: 0.14em;
+  color: var(--bronze-hi);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+  border-radius: var(--r-md);
+  background:
+    radial-gradient(130% 130% at 0% 0%, rgba(240, 215, 154, 0.18), transparent 58%),
+    var(--bronze-face);
+  box-shadow: var(--bronze-bevel);
+  transition: transform var(--t-fast), box-shadow var(--t-fast);
+}
+.chapter-all span {
+  color: var(--bronze-1);
+  font-variant-numeric: tabular-nums;
+}
+.chapter-all:hover {
+  transform: translateY(-1px);
+}
+.chapter-all.sel {
+  box-shadow: var(--bronze-bevel), inset 0 0 0 1.5px var(--gold), 0 0 18px rgba(228, 186, 105, 0.42);
+}
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.chapter-cell {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  align-items: center;
+  justify-items: center;
+  gap: 3px;
+  min-height: 58px;
+  padding: 9px 4px 6px;
+  border-radius: 7px;
+  text-align: center;
+  background:
+    radial-gradient(120% 64% at 50% -8%, color-mix(in srgb, var(--chapter-tone, var(--gold)) 34%, transparent), transparent 62%),
+    var(--cloud-qi),
+    linear-gradient(168deg, #36251a 0%, #23160f 56%, #150c08 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 196, 0.24),
+    inset 0 0 0 1px rgba(176, 140, 74, 0.34),
+    inset 0 -8px 13px rgba(0, 0, 0, 0.48),
+    0 4px 9px rgba(0, 0, 0, 0.42);
+  transition: transform var(--t-fast), box-shadow var(--t-fast), filter var(--t-fast);
+  overflow: hidden;
+}
+.chapter-cell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 0 35%, rgba(255, 236, 179, 0.22) 50%, transparent 65% 100%);
+  transform: translateX(-110%) skewX(-16deg);
+  opacity: 0;
+}
+.chapter-cell:hover::after,
+.chapter-cell.sel::after {
+  animation: slowGleam 1.05s var(--ease) both;
+}
+.chapter-cell:hover {
+  transform: translateY(-3px) scale(1.02);
+  filter: brightness(1.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 196, 0.3),
+    inset 0 0 0 1px color-mix(in srgb, var(--chapter-tone, var(--gold)) 70%, transparent),
+    inset 0 -8px 13px rgba(0, 0, 0, 0.4),
+    0 12px 20px rgba(0, 0, 0, 0.4),
+    0 0 16px color-mix(in srgb, var(--chapter-tone, var(--gold)) 40%, transparent);
+}
+.chapter-cell strong {
+  width: 100%;
+  min-width: 0;
+  padding: 0 2px;
+  font-size: 12px;
+  color: #f3e2bd;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.66);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.chapter-cell span {
+  font-size: 9px;
+  color: color-mix(in srgb, var(--chapter-tone, var(--gold)) 46%, #d7c8a6);
+  font-variant-numeric: tabular-nums;
+}
+.chapter-cell.clear {
+  background:
+    radial-gradient(120% 72% at 50% -8%, rgba(116, 213, 156, 0.42), transparent 60%),
+    var(--cloud-qi),
+    linear-gradient(168deg, #234c34 0%, #16331f 58%, #0b1d12 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(205, 238, 216, 0.32),
+    inset 0 0 0 1px rgba(116, 213, 156, 0.5),
+    inset 0 -8px 13px rgba(0, 0, 0, 0.42),
+    0 4px 10px rgba(0, 0, 0, 0.42),
+    0 0 14px rgba(116, 213, 156, 0.3);
+}
+.chapter-cell.clear strong {
+  color: var(--jade-hi);
+}
+.chapter-cell.sel {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 196, 0.3),
+    inset 0 0 0 1.5px var(--gold),
+    inset 0 -8px 13px rgba(0, 0, 0, 0.44),
+    0 4px 10px rgba(0, 0, 0, 0.42),
+    0 0 16px rgba(228, 186, 105, 0.5);
+}
+.cell-meter {
+  width: 100%;
+  height: 5px;
+  border-radius: var(--r-pill);
+  background: rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8), inset 0 -1px 0 rgba(255, 236, 196, 0.12);
+}
+.cell-meter b {
+  display: block;
+  height: 100%;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42), transparent 50%),
+    linear-gradient(90deg, color-mix(in srgb, var(--chapter-tone, var(--gold)) 55%, #000), var(--chapter-tone, var(--gold)));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--chapter-tone, var(--gold)) 60%, transparent);
+  transition: width var(--t-slow) var(--ease);
+}
+.chapter-cell:nth-child(5n + 1) {
+  --chapter-tone: var(--jade);
+}
+.chapter-cell:nth-child(5n + 2) {
+  --chapter-tone: var(--azure);
+}
+.chapter-cell:nth-child(5n + 3) {
+  --chapter-tone: var(--vermilion);
+}
+.chapter-cell:nth-child(5n + 4) {
+  --chapter-tone: var(--amber);
+}
+.chapter-cell:nth-child(5n) {
+  --chapter-tone: #c69be6;
+}
+.chapter-total {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 10px;
+  padding-top: 6px;
+}
+.chapter-total span {
+  font-size: var(--fz-xs);
+  color: var(--muted);
+}
+.chapter-total strong {
+  color: var(--accent-strong);
+  font-variant-numeric: tabular-nums;
+}
+.chapter-total .meter {
+  grid-column: 1 / -1;
+}
+
+/* ---------------- evidence ---------------- */
+.evidence-panel {
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+}
+.evi-block h4 {
+  margin: 0 0 4px;
+  font-size: var(--fz-xs);
+  letter-spacing: 0.16em;
+  color: var(--faint);
+}
+.evi-block p {
+  margin: 0 0 10px;
+  font-size: var(--fz-sm);
+  line-height: 1.85;
+  color: var(--text);
+}
+.evi-block .evi-ann {
+  color: var(--muted);
+  white-space: pre-line;
+}
+.keyword-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+/* keyword tags — small gilt-on-lacquer chips, constant across themes */
+.kw {
+  padding: 3px 11px;
+  font-size: var(--fz-xs);
+  letter-spacing: 0.04em;
+  color: #f0d79a;
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, #2d2115, #190f09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 196, 0.18),
+    inset 0 0 0 1px rgba(176, 140, 74, 0.4),
+    0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------------- gate ladder ---------------- */
+.ladder-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 11px 9px 13px;
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ink-700) 90%, #fff 5%), var(--ink-800));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 210, 0.12),
+    inset 0 -6px 11px rgba(0, 0, 0, 0.18),
+    var(--rim);
+  overflow: hidden;
+}
+/* gate-tone lacquer spine down the left edge */
+.ladder-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16%;
+  bottom: 16%;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(var(--tone), var(--tone-deep));
+  opacity: 0.4;
+}
+.ladder-row.done::before,
+.ladder-row.due::before {
+  opacity: 1;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--tone) 60%, transparent);
+}
+.ladder-row.compact {
+  gap: 8px;
+  padding: 7px 8px;
+}
+.ladder-row.compact .lr-glyph {
+  width: 25px;
+  height: 25px;
+  font-size: 14px;
+  border-radius: 7px;
+}
+.ladder-row.compact .lr-body strong {
+  font-size: 12px;
+}
+.ladder-row.compact .lr-body small {
+  font-size: 10px;
+}
+.ladder-row.compact .lr-state {
+  font-size: 10px;
+}
+.lr-glyph {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  font-size: 17px;
+  color: #fff8ee;
+  border-radius: 8px;
+  background: linear-gradient(160deg, var(--tone), var(--tone-deep));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.36);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  opacity: 0.5;
+}
+.ladder-row.done .lr-glyph,
+.ladder-row.due .lr-glyph {
+  opacity: 1;
+}
+.lr-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.lr-body strong {
+  font-size: var(--fz-sm);
+  color: var(--text-strong);
+  letter-spacing: 0.06em;
+}
+.lr-body small {
+  font-size: 11px;
+  color: var(--faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lr-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fz-xs);
+  color: var(--faint);
+  white-space: nowrap;
+}
+.ladder-row.done .lr-state {
+  color: var(--jade);
+}
+.ladder-row.due .lr-state {
+  color: var(--amber);
+}
+.clear-cond {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 10px;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid var(--gold-line-soft);
+}
+.clear-cond span {
+  font-size: var(--fz-xs);
+  color: var(--muted);
+}
+.clear-cond strong {
+  color: var(--accent-strong);
+  font-size: var(--fz-sm);
+  font-variant-numeric: tabular-nums;
+}
+.clear-cond .meter {
+  grid-column: 1 / -1;
+}
+.clear-cond.compact {
+  padding-top: 2px;
+}
+
+/* ---------------- user / leaderboard ---------------- */
+.user-panel {
+  gap: 11px;
+}
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.user-avatar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  color: var(--gold-bright);
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 28%, var(--ink-600), var(--ink-800));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 210, 0.22),
+    inset 0 0 0 1px var(--gold-line),
+    0 0 0 2px rgba(0, 0, 0, 0.3),
+    0 0 0 3px var(--gold-line-soft),
+    var(--shadow-1);
+  overflow: hidden;
+}
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.user-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+.user-meta strong {
+  font-size: var(--fz-md);
+  color: var(--text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.user-meta small {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.alias-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 6px;
+}
+.alias-row label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--faint);
+}
+.alias-row input {
+  min-width: 0;
+  height: 28px;
+  padding: 4px 9px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--text-strong);
+  border: 0;
+  border-radius: var(--r-pill);
+  outline: none;
+  background: var(--ink-700);
+  box-shadow: var(--rim);
+}
+.alias-row input:focus {
+  box-shadow: var(--rim), 0 0 0 1px color-mix(in srgb, var(--gold) 72%, transparent);
+}
+.avatar-row input::placeholder {
+  color: var(--faint);
+}
+.avatar-tools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.avatar-tools input {
+  display: none;
+}
+.mini-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--text);
+  border-radius: 50%;
+  background: var(--glass-soft);
+  box-shadow: var(--rim);
+}
+.mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 5px 9px;
+  font-size: 11px;
+  color: var(--text);
+  border-radius: var(--r-pill);
+  background: var(--glass-soft);
+  box-shadow: var(--rim);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mini-btn.primary {
+  color: var(--void);
+  background: linear-gradient(160deg, var(--gold-bright), var(--gold-deep));
+}
+.sync-note {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--faint);
+  white-space: nowrap;
+}
+/* ---- 科舉榜 ---- */
+.leader-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-top: 2px;
+  font-size: var(--fz-sm);
+  letter-spacing: 0.16em;
+  color: var(--bronze-hi);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+.leader-title svg {
+  color: var(--gold);
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.4));
+}
+/* 皇榜 proclamation strip — gilt-bronze plaque with a cinnabar seal edge */
+.leader-push {
+  position: relative;
+  padding: 9px 11px 9px 14px;
+  color: var(--bronze-hi);
+  border-radius: var(--r-md);
+  background:
+    radial-gradient(120% 100% at 14% 0%, rgba(240, 215, 154, 0.18), transparent 56%),
+    var(--bronze-face);
+  box-shadow: var(--bronze-bevel);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.leader-push::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--seal), var(--seal-deep));
+  box-shadow: 0 0 6px rgba(182, 64, 47, 0.5);
+}
+.leader-grid {
+  display: grid;
+  gap: 10px;
+}
+/* parchment ledger block */
+.leader-block {
+  position: relative;
+  min-width: 0;
+  padding: 9px 9px 8px;
+  border-radius: var(--r-md);
+  background:
+    var(--cloud-qi),
+    linear-gradient(180deg, rgba(255, 244, 210, 0.08), transparent 38%),
+    var(--ink-700);
+  box-shadow:
+    var(--rim-strong),
+    inset 0 1px 0 rgba(255, 244, 210, 0.14),
+    var(--shadow-1);
+}
+.leader-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 7px;
+  padding-bottom: 5px;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--bronze-hi);
+  border-bottom: 1px solid var(--gold-line);
+}
+.leader-head::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.3);
+}
+.leader-row {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 3px 6px;
+  margin: 0 -4px;
+  border-radius: 9px;
+}
+.leader-row + .leader-row {
+  margin-top: 1px;
+}
+.leader-row.self {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 17%, transparent), transparent);
+  box-shadow: inset 0 0 0 1px var(--gold-line);
+}
+/* ---- 鼎 rank marks 徽章 — a real CC0 bronze-vessel medallion per rank ---- */
+.leader-medal {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.leader-medal .ding {
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  /* gilt bezel the artifact is set into */
+  box-shadow:
+    0 0 0 1.5px var(--ring, var(--gold-line)),
+    0 0 0 3px rgba(0, 0, 0, 0.32),
+    0 1px 3px rgba(0, 0, 0, 0.55),
+    inset 0 0 7px rgba(0, 0, 0, 0.5);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
+}
+/* per-rank bezel metal: 銀 / 赤銅 / 青玉 / 古銅 */
+.leader-row.m2 .leader-medal .ding {
+  --ring: #c6d0da;
+}
+.leader-row.m3 .leader-medal .ding {
+  --ring: #d09a64;
+}
+.leader-row.m4 .leader-medal .ding {
+  --ring: #79aa8d;
+}
+.leader-row.m5 .leader-medal .ding {
+  --ring: #ac8d50;
+}
+/* 狀元 — grandest vessel, gilt halo */
+.leader-row.m1 .leader-medal .ding {
+  --ring: var(--gold-bright);
+  width: 36px;
+  height: 36px;
+  filter:
+    drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4))
+    drop-shadow(0 0 5px rgba(246, 218, 147, 0.55));
+}
+.leader-id {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+  line-height: 1.12;
+}
+.leader-name {
+  min-width: 0;
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-strong);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.leader-rank-tag {
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+.leader-row.m1 .leader-rank-tag {
+  color: var(--gold-bright);
+}
+.leader-score {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+.leader-score em {
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--faint);
+}
+.leader-empty {
+  display: grid;
+  place-items: center;
+  min-height: 60px;
+  padding: 8px;
+  font-size: 11px;
+  color: var(--faint);
+  text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .leader-row.m1 .leader-medal .ding {
+    animation: dingGlow 3.4s var(--ease) infinite;
+  }
+  @keyframes dingGlow {
+    0%,
+    100% {
+      filter:
+        drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.45))
+        drop-shadow(0 0 4px rgba(246, 218, 147, 0.4));
+    }
+    50% {
+      filter:
+        drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.45))
+        drop-shadow(0 0 8px rgba(246, 218, 147, 0.75));
+    }
+  }
+}
+
+/* ---------------- 今日修業 daily quests ---------------- */
+.quest-panel .quest-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  letter-spacing: 0.08em;
+}
+.quest-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.quest-row .q-mark {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  color: var(--muted);
+  border-radius: 50%;
+  background: var(--glass);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+.quest-row.done .q-mark {
+  color: var(--good, #7fd6a4);
+  background: color-mix(in srgb, var(--good, #7fd6a4) 18%, transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--good, #7fd6a4) 35%, transparent);
+}
+.quest-row .q-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.quest-row .q-body strong {
+  font-size: var(--fz-sm);
+  letter-spacing: 0.06em;
+  color: var(--text-strong);
+}
+.quest-row.done .q-body strong {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: rgba(228, 186, 105, 0.55);
+}
+.quest-row .q-body .meter {
+  height: 6px;
+}
+.quest-row .q-val {
+  font-size: var(--fz-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.quest-row.done .q-val {
+  color: var(--good, #7fd6a4);
+}
+.quest-done-note {
+  padding: 7px 10px;
+  text-align: center;
+  font-size: var(--fz-sm);
+  letter-spacing: 0.14em;
+  color: var(--bronze-hi);
+  border-radius: var(--r-md);
+  border: 1px solid rgba(228, 186, 105, 0.45);
+  background: linear-gradient(160deg, rgba(228, 186, 105, 0.16), rgba(228, 186, 105, 0.05));
+  box-shadow: 0 0 16px rgba(228, 186, 105, 0.22);
+}
+.quest-panel.all-done .panel-title strong.quest-streak {
+  text-shadow: 0 0 14px rgba(228, 186, 105, 0.8);
+}

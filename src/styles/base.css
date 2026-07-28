@@ -1,0 +1,277 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  color: var(--text);
+  font-family: var(--serif);
+  overflow-x: hidden;
+  background-color: var(--void);
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, var(--haze), transparent 52%),
+    radial-gradient(80% 60% at 50% 120%, rgba(7, 9, 10, 0.9), transparent 60%),
+    linear-gradient(180deg, rgba(6, 9, 10, 0.35), rgba(5, 8, 9, 0.86)),
+    url("/assets/art/arena-background.webp");
+  background-size: cover, cover, cover, cover;
+  background-position: center top, center, center, center 18%;
+  background-attachment: fixed, fixed, fixed, fixed;
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* a faint drifting moon-haze over the courtyard */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(46% 30% at 50% 6%, rgba(198, 219, 235, 0.14), transparent 70%);
+  animation: haze 14s var(--ease) infinite alternate;
+  z-index: -1;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--gold-deep), rgba(120, 92, 44, 0.5));
+  border-radius: var(--r-pill);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- shared keyframes ---------- */
+@keyframes haze {
+  to {
+    opacity: 0.55;
+    transform: translateY(8px);
+  }
+}
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.85);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-58px) scale(1.05);
+  }
+}
+@keyframes shake {
+  10%,
+  90% {
+    transform: translateX(-2px);
+  }
+  30%,
+  70% {
+    transform: translateX(4px);
+  }
+  50% {
+    transform: translateX(-6px);
+  }
+}
+@keyframes sealIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.5) rotate(-8deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: 200% 0;
+  }
+}
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(228, 186, 105, 0);
+  }
+  50% {
+    box-shadow: 0 0 22px 2px rgba(228, 186, 105, 0.35);
+  }
+}
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.u-rise {
+  animation: riseIn var(--t-slow) var(--ease) both;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.28);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes shard {
+  from {
+    opacity: 1;
+    transform: rotate(var(--a)) translateY(0) scaleY(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(82px) scaleY(1);
+  }
+}
+@keyframes fxSpark {
+  to {
+    opacity: 0;
+    transform: translateY(-76px) scaleY(0.2);
+  }
+}
+@keyframes answerPulse {
+  35% {
+    transform: translateX(5px) scale(1.018);
+    filter: brightness(1.18);
+  }
+}
+@keyframes wrongPulse {
+  30% {
+    transform: translateX(-4px);
+    filter: brightness(1.12);
+  }
+  60% {
+    transform: translateX(4px);
+  }
+}
+@keyframes feedbackWin {
+  35% {
+    transform: scale(1.018);
+    box-shadow: inset 0 0 0 1px var(--good), 0 0 26px rgba(116, 213, 156, 0.22);
+  }
+}
+@keyframes feedbackWrong {
+  35% {
+    transform: scale(1.01);
+    box-shadow: inset 0 0 0 1px var(--bad), 0 0 24px rgba(236, 111, 83, 0.2);
+  }
+}
+@keyframes celebrateDots {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+@keyframes cardFlipSheen {
+  0% {
+    opacity: 0;
+    transform: translateX(-38%) skewX(-12deg);
+  }
+  28% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(42%) skewX(-12deg);
+  }
+}
+@keyframes relicBreath {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.12);
+  }
+}
+@keyframes slowGleam {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(120%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+@keyframes sealSpinGlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes inkPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  body::before {
+    animation: none;
+  }
+}

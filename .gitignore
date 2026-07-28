@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+android/app/build/
+android/build/
+android/.gradle/
+android/capacitor-cordova-android-plugins/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/src/main/res/xml/config.xml
+
+# local machine config
+android/local.properties
+.gradle/
+*.iml
+.idea/
+
+# signing material — never commit
+android/keystore.properties
+*.keystore
+*.jks
+release/*.apk
+
+# os / editor
+.DS_Store
+*.log

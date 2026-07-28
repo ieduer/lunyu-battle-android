@@ -1,0 +1,692 @@
+.arena {
+  width: min(100%, 1480px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 344px;
+  gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-4) clamp(12px, 3vw, 28px) 96px;
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  position: sticky;
+  top: calc(var(--bar-h) + var(--space-4));
+  height: calc(100dvh - var(--bar-h) - var(--space-5));
+  max-height: calc(100dvh - var(--bar-h) - var(--space-5));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.rail.left .chapter-panel {
+  flex: 1 1 auto;
+}
+.rail.left .chapter-panel {
+  display: flex;
+  flex-direction: column;
+}
+.rail.left .chapter-total {
+  margin-top: auto;
+}
+.rail::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mobilebar {
+  display: none;
+}
+.drawer-scrim {
+  display: none;
+}
+
+/* ---- learn mode strips the battle theatre ---- */
+.app.learn .duelhud,
+.app.learn .manabar,
+.app.learn .combo-badge,
+.app.learn .virtue-panel {
+  display: none;
+}
+
+/* ---------------- compact / mobile ---------------- */
+@media (max-width: 1080px) {
+  .arena {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-3) clamp(10px, 4vw, 18px) 132px;
+  }
+
+  .rail {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: min(87vw, 366px);
+    height: 100dvh;
+    max-height: 100dvh;
+    z-index: var(--z-drawer);
+    padding: calc(var(--bar-h) + 18px) 16px 110px;
+    background: linear-gradient(180deg, var(--ink-900), rgba(7, 10, 10, 0.97));
+    backdrop-filter: blur(16px);
+    transition: transform var(--t) var(--ease);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+  .rail > .panel,
+  .rail.left .chapter-panel {
+    flex: 0 0 auto;
+    min-height: auto;
+  }
+  .rail.left .chapter-total {
+    margin-top: 0;
+  }
+  .rail .evidence-panel {
+    max-height: none;
+    overflow: visible;
+  }
+  .rail.left {
+    left: 0;
+    transform: translateX(-104%);
+    box-shadow: var(--shadow-3);
+  }
+  .rail.right {
+    right: 0;
+    transform: translateX(104%);
+    box-shadow: var(--shadow-3);
+  }
+  .rail.open {
+    transform: translateX(0);
+  }
+
+  .drawer-scrim.show {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-drawer) - 1);
+    background: rgba(4, 7, 7, 0.62);
+    backdrop-filter: blur(3px);
+  }
+
+  .mobilebar {
+    display: flex;
+    gap: 10px;
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    z-index: var(--z-bar);
+    padding: 8px;
+    border-radius: var(--r-pill);
+    background: var(--ink-900);
+    box-shadow: 0 0 0 1px var(--gold-line), var(--shadow-3);
+    backdrop-filter: blur(14px);
+  }
+  .mobilebar button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    font-size: var(--fz-sm);
+    color: var(--text);
+    border-radius: var(--r-pill);
+    transition: background var(--t-fast), color var(--t-fast);
+  }
+  .mobilebar button.active {
+    color: var(--void);
+    background: linear-gradient(160deg, var(--gold-bright), var(--gold-deep));
+  }
+
+  .topstats {
+    display: none;
+  }
+  .topbar {
+    grid-template-columns: 1fr auto;
+  }
+  .cardhand {
+    gap: var(--space-2);
+  }
+}
+
+@media (max-height: 820px) and (min-width: 1081px) {
+  .arena {
+    gap: var(--space-3);
+    padding: 8px clamp(10px, 2vw, 22px) 0;
+  }
+  .rail {
+    height: calc(100dvh - var(--bar-h) - 18px);
+    max-height: calc(100dvh - var(--bar-h) - 18px);
+  }
+  .stage {
+    gap: var(--space-2);
+  }
+  .duelhud {
+    gap: 6px;
+    padding: 8px 14px;
+  }
+  .duel-portraits {
+    gap: 8px;
+  }
+  .portrait {
+    width: 52px;
+    height: 52px;
+    font-size: 25px;
+  }
+  .roundseal {
+    width: 66px;
+    height: 66px;
+  }
+  .roundseal strong {
+    font-size: 24px;
+  }
+  .roundseal .rs-top,
+  .roundseal .rs-bot {
+    font-size: 8px;
+  }
+  .cb-name {
+    font-size: var(--fz-sm);
+  }
+  .cb-body small {
+    font-size: 11px;
+  }
+  .metabar {
+    height: 7px;
+  }
+  .buffstrip {
+    gap: 4px;
+  }
+  .buffchip {
+    padding: 2px 8px;
+    font-size: 10px;
+  }
+  .tablet {
+    min-height: clamp(206px, 30dvh, 268px);
+    padding: 30px 10.5%;
+  }
+  .tablet-foot {
+    left: 10.5%;
+    right: 10.5%;
+    bottom: 12px;
+  }
+  .tablet-meta {
+    gap: 6px;
+  }
+  .t-chapter {
+    font-size: var(--fz-sm);
+  }
+  .t-num {
+    font-size: 11px;
+  }
+  .t-pips i {
+    width: 7px;
+    height: 7px;
+  }
+  .tablet-text {
+    font-size: clamp(18px, 1.7vw, 23px);
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+  }
+  .tablet-text.long {
+    font-size: clamp(16px, 1.45vw, 19px);
+    line-height: 1.42;
+  }
+  .tablet-text.dense {
+    font-size: clamp(13px, 1.2vw, 16px);
+    line-height: 1.36;
+  }
+  .tablet-text.epic {
+    font-size: clamp(12px, 1.08vw, 14px);
+    line-height: 1.28;
+  }
+  .tablet-foot {
+    gap: var(--space-2);
+  }
+  .tablet-seal {
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+  }
+  .break-btn {
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+  .cardzone {
+    gap: var(--space-2);
+  }
+  .battlelog.compact {
+    max-height: 52px;
+    min-height: 38px;
+    padding: 6px 8px;
+  }
+  .battlelog.compact .battlelog-line {
+    font-size: 10px;
+    line-height: 1.24;
+  }
+  .cardhand {
+    grid-template-columns: repeat(4, 1fr);
+    justify-content: center;
+    gap: var(--space-2);
+  }
+  .manabar {
+    padding: 6px 12px;
+  }
+  .orb {
+    width: 12px;
+    height: 12px;
+  }
+  .panel {
+    gap: 6px;
+    padding: 8px;
+  }
+  .panel-title {
+    padding-bottom: 6px;
+  }
+  .evidence-panel {
+    max-height: 100%;
+  }
+  .evi-block p {
+    margin-bottom: 6px;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  .keyword-row {
+    gap: 4px;
+  }
+  .kw {
+    padding: 2px 8px;
+  }
+  .ladder-row {
+    gap: 8px;
+    padding: 6px 8px;
+  }
+  .ladder-row.compact {
+    padding: 5px 7px;
+  }
+  .ladder-row.compact .lr-body small {
+    display: none;
+  }
+  .mastery-mini {
+    gap: 5px;
+  }
+  .mastery-title {
+    padding: 5px 7px;
+  }
+  .virtue-gem {
+    padding: 6px 3px 5px;
+  }
+  .virtue-gem .vg-glyph {
+    width: 28px;
+    height: 28px;
+    font-size: 17px;
+  }
+  .chapter-grid {
+    gap: 4px;
+  }
+  .chapter-cell {
+    gap: 2px;
+    min-height: 46px;
+    padding: 5px 4px 4px;
+  }
+  .chapter-cell strong {
+    font-size: 11px;
+  }
+  .chapter-cell span {
+    font-size: 9px;
+  }
+  .lr-glyph {
+    width: 26px;
+    height: 26px;
+    font-size: 15px;
+  }
+  .lr-body small {
+    font-size: 10px;
+  }
+  .user-card {
+    gap: 8px;
+  }
+  .leader-grid {
+    gap: 6px;
+  }
+  .leader-block {
+    padding: 6px;
+  }
+}
+
+/* cards: 4-across is unreadable on phones — go 2x2 so the parchment fits */
+@media (max-width: 640px) {
+  html,
+  body,
+  #root,
+  .app {
+    height: 100%;
+    overflow: hidden;
+  }
+  .topbar {
+    --bar-h: 52px;
+    min-height: var(--bar-h);
+    padding: 7px 9px;
+  }
+  .tb-btn {
+    min-width: 32px;
+    min-height: 32px;
+    padding: 7px;
+    gap: 0;
+  }
+  .tb-btn span,
+  .tb-btn:not(.warn) {
+    font-size: 0;
+  }
+  .arena {
+    height: calc(100dvh - var(--bar-h));
+    overflow: hidden;
+    padding: 7px 8px 64px;
+  }
+  .stage {
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto auto auto;
+    gap: 7px;
+    overflow: hidden;
+  }
+  .duelhud {
+    gap: 4px;
+    padding: 6px 8px;
+    border-radius: var(--r-md);
+  }
+  .duel-portraits {
+    gap: 5px;
+  }
+  .combatant {
+    gap: 6px;
+  }
+  .portrait {
+    width: 38px;
+    height: 38px;
+  }
+  .roundseal {
+    width: 46px;
+    height: 46px;
+  }
+  .roundseal strong {
+    font-size: 19px;
+  }
+  .roundseal .rs-top,
+  .roundseal .rs-bot {
+    font-size: 7px;
+  }
+  .cb-name {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+  .cb-body {
+    gap: 3px;
+  }
+  .cb-body small {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+  .metabar {
+    height: 6px;
+  }
+  .buffstrip {
+    display: none;
+  }
+  .tablet {
+    min-height: 0;
+    height: clamp(246px, 32dvh, 282px);
+    padding: 38px 12%;
+  }
+  .tablet-foot {
+    left: 12%;
+    right: 12%;
+    bottom: 11px;
+  }
+  .tablet-meta {
+    gap: 6px;
+  }
+  .t-chapter {
+    font-size: 12px;
+  }
+  .t-num {
+    font-size: 10px;
+  }
+  .t-pips {
+    gap: 4px;
+  }
+  .t-pips i {
+    width: 7px;
+    height: 7px;
+  }
+  .tablet-text {
+    min-height: 0;
+    overflow-y: auto;
+    font-size: clamp(17px, 5vw, 20px);
+    line-height: 1.48;
+    letter-spacing: 0.02em;
+  }
+  .tablet-text.long,
+  .tablet-text.dense,
+  .tablet-text.epic {
+    max-height: none;
+    font-size: clamp(12px, 3.6vw, 15px);
+    line-height: 1.34;
+    padding: 6px 8px;
+  }
+  .tablet-foot {
+    gap: 6px;
+  }
+  .tablet-seal {
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+  }
+  .break-btn {
+    min-height: 30px;
+    padding: 6px 11px;
+    font-size: 11px;
+  }
+  .cardzone {
+    gap: 6px;
+    min-height: 0;
+  }
+  .battlelog.compact {
+    max-height: 52px;
+    min-height: 38px;
+    padding: 6px 8px;
+  }
+  .battlelog.compact .battlelog-line {
+    font-size: 10px;
+    line-height: 1.24;
+  }
+  /* phones: use compact action tiles while keeping the four glyph seals. */
+  .cardhand {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .cardhand .gatecard {
+    aspect-ratio: auto;
+    height: auto;
+    min-height: clamp(70px, 9.4dvh, 86px);
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-areas:
+      "glyph name"
+      "glyph effect"
+      "glyph foot";
+    align-items: center;
+    gap: 2px 10px;
+    padding: 8px 10px 9px 12px;
+    text-align: left;
+    background-image: none;
+    background:
+      radial-gradient(70px 56px at 18% 22%, color-mix(in srgb, var(--tone) 18%, transparent), transparent 70%),
+      radial-gradient(140% 100% at 100% 100%, rgba(120, 92, 44, 0.14), transparent 48%),
+      linear-gradient(155deg, rgba(248, 238, 212, 0.98), rgba(224, 208, 173, 0.97));
+    border-radius: 10px;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--tone-deep) 62%, transparent),
+      inset 0 -10px 16px rgba(104, 72, 29, 0.09),
+      0 3px 9px rgba(0, 0, 0, 0.42);
+    overflow: hidden;
+  }
+  .cardhand .gatecard.tone-misread {
+    -webkit-mask: none;
+    mask: none;
+    background-blend-mode: normal;
+  }
+  .gatecard::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+    border-radius: 0;
+    background: linear-gradient(var(--tone), var(--tone-deep));
+    background-size: 100% 100%;
+    background-position: 0 0;
+    mix-blend-mode: normal;
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+  .gatecard::after {
+    display: none;
+  }
+  .gc-cost,
+  .gc-tag,
+  .gc-cond {
+    display: none;
+  }
+  .gc-art {
+    position: static;
+    grid-area: glyph;
+    align-self: center;
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+    justify-self: center;
+  }
+  .gc-art::after {
+    display: block;
+    animation-duration: 5.2s;
+  }
+  .gc-name {
+    position: static;
+    grid-area: name;
+    display: block;
+    height: auto;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    text-shadow: none;
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .gc-effect {
+    position: static;
+    grid-area: effect;
+    display: block;
+    height: auto;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    text-align: left;
+    font-size: 10px;
+    line-height: 1.15;
+    color: rgba(42, 32, 20, 0.82);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .gc-foot {
+    position: static;
+    grid-area: foot;
+    justify-content: flex-start;
+    height: auto;
+    padding: 1px 0 0;
+    background: none;
+    box-shadow: none;
+    white-space: nowrap;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .manabar {
+    min-height: 42px;
+    padding: 5px 6px 5px 10px;
+    border-radius: 14px;
+    background:
+      linear-gradient(180deg, rgba(255, 244, 210, 0.12), rgba(0, 0, 0, 0.2)),
+      rgba(11, 17, 16, 0.78);
+  }
+  .mana-orbs {
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+    padding: 6px 8px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 244, 210, 0.06);
+    box-shadow: inset 0 0 0 1px rgba(206, 169, 99, 0.18);
+  }
+  .orb {
+    width: 11px;
+    height: 11px;
+  }
+  .mana-label {
+    display: none;
+  }
+  .endturn {
+    min-height: 32px;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--void);
+    border-radius: 12px;
+    background: linear-gradient(160deg, var(--gold-bright), var(--gold-deep));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 248, 222, 0.55),
+      inset 0 -5px 10px rgba(92, 58, 12, 0.22),
+      0 3px 10px rgba(0, 0, 0, 0.36);
+  }
+  .endturn:hover {
+    background: linear-gradient(160deg, var(--gold-bright), var(--gold-deep));
+  }
+  .endturn svg {
+    width: 13px;
+    height: 13px;
+  }
+  .mobilebar {
+    bottom: calc(7px + env(safe-area-inset-bottom, 0px));
+    padding: 6px;
+  }
+  .mobilebar button {
+    min-height: 36px;
+    padding: 8px 15px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 540px) {
+  .brand-text small {
+    display: none;
+  }
+  .brand-text strong {
+    font-size: var(--fz-md);
+  }
+  .brand-emblem-svg {
+    width: 34px;
+    height: 34px;
+  }
+  .topactions {
+    gap: 5px;
+  }
+  .duelhud {
+    padding: var(--space-2) var(--space-3);
+  }
+  .mobilebar {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+}

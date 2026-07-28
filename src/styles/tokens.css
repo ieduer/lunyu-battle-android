@@ -1,0 +1,156 @@
+@font-face {
+  font-family: "HuWenMingChaoTi";
+  src: url("/assets/HuWenMingChaoTi.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* ---- ink & night ---- */
+  --void: #07090a;
+  --ink-900: rgba(8, 12, 12, 0.94);
+  --ink-800: rgba(12, 18, 17, 0.9);
+  --ink-700: rgba(18, 26, 24, 0.86);
+  --ink-600: rgba(26, 36, 32, 0.8);
+  --glass: rgba(16, 24, 22, 0.62);
+  --glass-soft: rgba(28, 40, 35, 0.46);
+
+  /* ---- paper & seal ---- */
+  --paper: #ece0c4;
+  --paper-2: #dccaa3;
+  --paper-deep: #2a2014;
+  --seal: #b6402f;
+  --seal-deep: #7e2a1e;
+
+  /* ---- gold ---- */
+  --gold: #e4ba69;
+  --gold-bright: #f6da93;
+  --gold-deep: #9a7536;
+  --gold-line: rgba(206, 169, 99, 0.42);
+  --gold-line-soft: rgba(206, 169, 99, 0.2);
+  --haze: rgba(120, 158, 196, 0.16);
+
+  /* ---- text ---- */
+  --text: #efe6d1;
+  --text-strong: #fbf3df;
+  --muted: #b6a886;
+  --faint: #8b7f64;
+  /* a gilt accent that stays legible on any theme: leans bright-gold on dark
+   * skins, deep-gold on light skins (it blends in the theme's own text colour). */
+  --accent-strong: color-mix(in srgb, var(--gold-bright) 58%, var(--text-strong));
+
+  /* ---- semantic ---- */
+  --jade: #74d59c;
+  --jade-deep: #2c6a43;
+  --vermilion: #ec6f53;
+  --vermilion-deep: #7e2c20;
+  --azure: #6cb6f0;
+  --azure-deep: #28507a;
+  --amber: #ecc06a;
+  --amber-deep: #7a5a20;
+  --good: #7fd89a;
+  --bad: #e8694f;
+
+  /* ---- gate tones (default = jade) ---- */
+  --tone: var(--jade);
+  --tone-deep: var(--jade-deep);
+
+  /* ---- elevation ---- */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 8px 22px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 18px 48px rgba(0, 0, 0, 0.55);
+  --rim: inset 0 0 0 1px var(--gold-line-soft);
+  --rim-strong: inset 0 0 0 1px var(--gold-line);
+
+  /* ---- 秦漢博物館材質 (museum materials) ----
+   * Reusable Qin-Han surfaces — gilt bronze 鎏金, verdigris patina 青銅綠,
+   * jade 玉, black/vermilion lacquer 漆器. These stay constant across colour
+   * themes so plaques/bezels read with equal contrast on dark and light skins. */
+  --bronze-hi: #f0d79a;
+  --bronze-1: #d8bd80;
+  --bronze-2: #ab8a48;
+  --bronze-3: #6f5526;
+  --bronze-4: #443012;
+  --patina: #5f927a;
+  --patina-deep: #356054;
+  --jade-hi: #cdeed8;
+  --jade-lo: #1f5234;
+  --lacquer: #15100c;
+  --lacquer-2: #241712;
+  --cinnabar: #b6402f;
+  --cinnabar-deep: #6f241a;
+
+  /* raised gilt-bronze plaque: a dark metal bar that carries bright engraving,
+   * legible on any theme. Used for panel titles & horizontal bars. */
+  --bronze-face: linear-gradient(180deg, #3a2f1c 0%, #2a2113 48%, #1c1509 100%);
+  --bronze-bevel:
+    inset 0 1px 0 rgba(255, 240, 200, 0.34),
+    inset 0 0 0 1px rgba(176, 140, 74, 0.5),
+    inset 0 -7px 12px rgba(0, 0, 0, 0.5),
+    0 2px 5px rgba(0, 0, 0, 0.4);
+
+  /* 回紋 / 雷紋 — squared-spiral meander band (gilt stroke), tiles at 32×16 */
+  --fret-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'%3E%3Cg fill='none' stroke='%23b8924a' stroke-width='1.3'%3E%3Cpath d='M2 14V3h11v8H8V6h3'/%3E%3Cpath d='M19 2v11h11V5h-5v5h3'/%3E%3C/g%3E%3C/svg%3E");
+  /* 雲氣紋 — faint drifting cloud-scroll dots for parchment/lacquer fields */
+  --cloud-qi:
+    radial-gradient(circle at 18% 30%, rgba(0, 0, 0, 0.05) 0 1px, transparent 2px),
+    radial-gradient(circle at 64% 70%, rgba(0, 0, 0, 0.04) 0 1px, transparent 2px);
+
+  /* ---- geometry ---- */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 26px;
+  --r-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 22px;
+  --space-6: 32px;
+
+  /* ---- type ---- */
+  --serif: "HuWenMingChaoTi", "Noto Serif TC", "Noto Serif SC", "Songti SC", serif;
+  --fz-xs: 11px;
+  --fz-sm: 13px;
+  --fz-md: 15px;
+  --fz-lg: 18px;
+  --fz-xl: 24px;
+  --fz-2xl: 32px;
+  --fz-3xl: 44px;
+
+  /* ---- motion ---- */
+  --t-fast: 140ms;
+  --t: 240ms;
+  --t-slow: 440ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 0.7, 0.2);
+
+  /* ---- layers ---- */
+  --z-rail: 20;
+  --z-bar: 40;
+  --z-drawer: 60;
+  --z-overlay: 80;
+  --z-fx: 95;
+}
+
+.tone-meaning {
+  --tone: var(--jade);
+  --tone-deep: var(--jade-deep);
+}
+.tone-misread {
+  --tone: var(--vermilion);
+  --tone-deep: var(--vermilion-deep);
+}
+.tone-context {
+  --tone: var(--azure);
+  --tone-deep: var(--azure-deep);
+}
+.tone-recall {
+  --tone: var(--amber);
+  --tone-deep: var(--amber-deep);
+}

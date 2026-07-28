@@ -1,0 +1,108 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace "net.bdfz.lunyu"
+    compileSdk rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "net.bdfz.lunyu"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "1.0.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        resourceConfigurations += ["zh", "zh-rTW", "zh-rCN", "en"]
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    /**
+     * Release signing.
+     *
+     * The keystore and its passwords are never committed. Supply them either
+     * through android/keystore.properties (git-ignored) or the environment
+     * variables below; if neither is present the release build still runs and
+     * simply produces an unsigned APK, so a fresh clone can always build.
+     */
+    signingConfigs {
+        release {
+            def props = new Properties()
+            def propsFile = rootProject.file("keystore.properties")
+            if (propsFile.exists()) {
+                propsFile.withInputStream { props.load(it) }
+            }
+            def storePath = props.getProperty("storeFile") ?: System.getenv("LUNYU_KEYSTORE")
+            if (storePath) {
+                storeFile file(storePath)
+                storePassword props.getProperty("storePassword") ?: System.getenv("LUNYU_KEYSTORE_PASSWORD")
+                keyAlias props.getProperty("keyAlias") ?: System.getenv("LUNYU_KEY_ALIAS")
+                keyPassword props.getProperty("keyPassword") ?: System.getenv("LUNYU_KEY_PASSWORD")
+            }
+            // v1+v2 install everywhere back to API 23; v3 additionally allows
+            // rotating the signing key later without orphaning installs.
+            enableV1Signing true
+            enableV2Signing true
+            enableV3Signing true
+        }
+    }
+
+    buildTypes {
+        release {
+            // The web layer is already minified by Vite; this shrinks the Java
+            // side and strips unused Capacitor plugin code.
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (signingConfigs.release.storeFile != null) {
+                signingConfig signingConfigs.release
+            }
+        }
+        debug {
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-debug"
+        }
+    }
+
+    packagingOptions {
+        resources {
+            excludes += ["META-INF/*.kotlin_module", "META-INF/DEPENDENCIES", "META-INF/LICENSE*"]
+        }
+    }
+
+    bundle {
+        language {
+            // Keep all languages in the APK: students may switch device locale.
+            enableSplit = false
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}
