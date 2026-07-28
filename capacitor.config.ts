@@ -18,7 +18,14 @@ const config: CapacitorConfig = {
     webContentsDebuggingEnabled: false,
   },
   server: {
+    // Keep the bundled app on the canonical first-party origin. User Center
+    // accepts this return URL and its HttpOnly .bdfz.net session cookie can
+    // then be used by the existing CORS-protected sync APIs.
+    hostname: "ly.bdfz.net",
     androidScheme: "https",
+    // Authentication is the sole remote page allowed inside the app WebView.
+    // Every other external link continues to leave the app.
+    allowNavigation: ["my.bdfz.net"],
   },
   plugins: {
     SplashScreen: {

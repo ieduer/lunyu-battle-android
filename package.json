@@ -1,7 +1,7 @@
 {
   "name": "lunyu-battle-android",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.1",
   "type": "module",
   "description": "義戰論語 Android — a game-based learning app for the Analects of Confucius",
   "scripts": {
@@ -9,6 +9,7 @@
     "check:data": "node scripts/validate-game-data.mjs",
     "check:bank": "node scripts/validate-bank.mjs",
     "check:learning-manifest": "node scripts/build-learning-manifest.mjs --check",
+    "verify:release": "node scripts/verify-release.mjs release/latest.json release/lunyu-battle-v1.1.1.apk",
     "build": "npm run check:data && npm run check:bank && npm run check:learning-manifest && tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "sync": "npm run build && cap sync android",
@@ -19,6 +20,7 @@
   "dependencies": {
     "@capacitor/android": "^7.4.4",
     "@capacitor/app": "^7.1.0",
+    "@capacitor/browser": "^7.0.5",
     "@capacitor/core": "^7.4.4",
     "@capacitor/haptics": "^7.0.2",
     "@capacitor/network": "^7.0.2",

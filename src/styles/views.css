@@ -24,6 +24,11 @@
   z-index: 1;
 }
 
+.app:not(.view-duel) > .topbar {
+  position: sticky;
+  z-index: var(--z-bar);
+}
+
 .screen {
   flex: 1;
   min-height: 0;
@@ -745,7 +750,7 @@
   bottom: 0;
   z-index: 40;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 2px;
   padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
   background: color-mix(in srgb, var(--ink-900) 94%, transparent);
@@ -805,6 +810,90 @@
 .duelbar button.active {
   color: var(--gold);
   background: rgba(217, 183, 121, 0.13);
+}
+
+/* ---- app update ---------------------------------------------------------- */
+
+.update-panel p {
+  margin: 0 0 10px;
+  color: var(--text-dim);
+  font-size: 12.5px;
+}
+
+.update-panel > small {
+  display: block;
+  margin-top: 8px;
+  color: var(--faint);
+  font: 11px/1.45 ui-monospace, monospace;
+}
+
+.update-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.update-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--gold-line-soft);
+  border-radius: 10px;
+  background: var(--glass);
+  color: var(--text);
+}
+
+.update-actions button.primary {
+  border-color: var(--gold-line);
+  background: var(--text-strong);
+  color: var(--void);
+}
+
+.update-banner {
+  position: fixed;
+  z-index: 78;
+  right: 10px;
+  bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  left: 10px;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 10px 12px;
+  border: 1px solid var(--gold-line);
+  border-radius: 12px;
+  background: var(--ink-900);
+  box-shadow: var(--shadow-3);
+}
+
+.update-banner span,
+.update-banner small {
+  display: block;
+}
+
+.update-banner small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.update-banner button {
+  min-height: 40px;
+  padding: 7px 11px;
+  border: 1px solid var(--gold-line);
+  border-radius: 9px;
+  background: var(--text-strong);
+  color: var(--void);
+}
+
+.update-banner button.dismiss {
+  background: transparent;
+  color: var(--text);
 }
 
 /* ---- challenge additions ------------------------------------------------ */

@@ -1,0 +1,17 @@
+{
+  "schema": "bdfz-android-update-v1",
+  "appId": "net.bdfz.lunyu",
+  "version": "1.1.1",
+  "versionCode": 3,
+  "minAndroidApi": 23,
+  "apkUrl": "https://img.bdfz.net/apps/lunyu-battle/releases/v1.1.1/b186c2a651c1/lunyu-battle-v1.1.1.apk",
+  "sha256": "b186c2a651c1a930808e7c5feca41c60794f8258ce987819859a67b061517e22",
+  "size": 12575703,
+  "publishedAt": "2026-07-28T14:21:29Z",
+  "releaseNotes": [
+    "修復 User Center 登入成功後自動返回 App",
+    "修復登入頁與 Android 返回鍵 ANR",
+    "在 Android 11 與 Android 15 持久化登入及學習同步"
+  ],
+  "mandatory": false
+}

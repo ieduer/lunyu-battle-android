@@ -18,6 +18,7 @@ import { useGame } from "../../state/GameProvider";
 import { UserPanel } from "../user/UserPanel";
 import { BrandSeal } from "./BrandSeal";
 import { SettingsMenu } from "./SettingsMenu";
+import { isNative } from "../../native/platform";
 
 function Stat({
   label,
@@ -66,16 +67,17 @@ export function TopBar() {
         </span>
       </div>
 
-      <div className="topstats">
+      {!isNative && <div className="topstats">
         <Stat label="掌握" value={`${summary.mastered}/${summary.total}`} accent />
         <Stat label="門關" value={`${summary.gates}`} />
         <Stat label="連擊" value={`${state.duel.combo}`} icon={<Flame size={11} />} />
         {dayStreak > 0 && <Stat label="連日" value={`${dayStreak}天`} accent icon={<CalendarCheck size={11} />} />}
         <Stat label="專注" value={`${state.progress.focus}`} />
         {summary.due > 0 && <Stat label="待複習" value={`${summary.due}`} warn />}
-      </div>
+      </div>}
 
       <div className="topactions">
+        {!isNative && <>
         {missCount > 0 && (
           <button className="tb-btn warn" onClick={() => actions.next("wrong")} title="重攻最近失手的章句">
             <Crosshair size={15} />
@@ -114,6 +116,7 @@ export function TopBar() {
             </div>
           )}
         </div>
+        </>}
         <SettingsMenu />
         <button
           className={`tb-btn${muted ? "" : " on"}`}
@@ -122,12 +125,12 @@ export function TopBar() {
         >
           {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
         </button>
-        <button className="tb-btn" onClick={actions.exportSave} title="匯出存檔">
+        {!isNative && <button className="tb-btn" onClick={actions.exportSave} title="匯出存檔">
           <Archive size={15} />
-        </button>
-        <button className="tb-btn" onClick={handleReset} title="重置本機進度">
+        </button>}
+        {!isNative && <button className="tb-btn" onClick={handleReset} title="重置本機進度">
           <RotateCcw size={15} />
-        </button>
+        </button>}
       </div>
     </header>
   );
