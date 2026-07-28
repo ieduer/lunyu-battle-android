@@ -16,8 +16,8 @@ const sha256 = createHash('sha256').update(apk).digest('hex')
 const expected = {
   schema: 'bdfz-android-update-v1',
   appId: 'net.bdfz.lunyu',
-  version: '1.1.0',
-  versionCode: 2,
+  version: '1.1.1',
+  versionCode: 3,
   minAndroidApi: 23,
   sha256,
   size: apkStat.size,
@@ -34,7 +34,7 @@ const url = new URL(manifest.apkUrl)
 if (
   url.protocol !== 'https:' ||
   url.hostname !== 'img.bdfz.net' ||
-  !url.pathname.startsWith('/apps/lunyu-battle/releases/v1.1.0/') ||
+  !url.pathname.startsWith('/apps/lunyu-battle/releases/v1.1.1/') ||
   !url.pathname.endsWith(`/${expectedName}`)
 ) {
   throw new Error(`apkUrl is outside the immutable release path: ${manifest.apkUrl}`)

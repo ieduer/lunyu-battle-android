@@ -157,16 +157,17 @@ background. Publishing and rollback order is defined in `docs/OPERATIONS.md`.
 
 Run before every release.
 
-### v1.1.0 results
+### v1.1.1 results
 
-Tested on an Android 15 (API 35) emulator, Pixel 6 profile, arm64, **software
-rendering (SwiftShader)**. Timings below are therefore a floor, not a
-representative figure — a real device with GPU acceleration will be
-substantially faster.
+Tested on a physical OnePlus IN2020 (Android 11 / API 30, 1080×2376, density
+450) and a dedicated Pixel Tablet API 35 arm64 AVD (2560×1600, density 320,
+SwiftShader). The real-account checks used the canonical environment account
+without writing credentials to arguments, output, screenshots or repository
+files.
 
 | Test | Result |
 |---|---|
-| Upgrade from installed v1.0.0 | ✅ `adb install -r`; first-install time unchanged |
+| Upgrade from installed v1.1.0 | ✅ `adb install -r`; first-install time unchanged; paper-theme canary retained |
 | Signature | ✅ v1 + v2 + v3 schemes verify |
 | Launcher name / icon | ✅ 義戰論語, adaptive icon |
 | First launch with no account | ✅ reaches 今日, anonymous |
@@ -184,11 +185,14 @@ substantially faster.
 | Back button order (§2) | ✅ closes challenge, then leaves arena |
 | Rotation preserves state | ✅ landscape reflows, same question |
 | Airplane mode | ✅ launches, studies, answers; no crash, no dialog |
-| Update manifest | ✅ installed v1.1.0 reports 已是最新版 and exposes `ee0e228e8961…` / 12.0 MB |
+| Update manifest | ✅ v1.1.1 metadata validates `b186c2a651c1…` / 12,575,703 bytes |
 | Airplane-mode cold start | ✅ bundled app, four tabs and daily work render with `navigator.onLine=false` |
-| Login surface | ⚠️ return URL reaches `my.bdfz.net` correctly; no real credential was used |
-| Core-flow crashes / fatal exceptions | ✅ none after removing the full-page grayscale compositor filter |
-| User-centre cancel/return on the API 35 emulator | ❌ one unresolved input-dispatch ANR; do not claim native login acceptance |
+| Real login return and sync | ✅ physical API 30 + tablet API 35 acceptance builds; session, writes and server readback pass |
+| Cold-restart authenticated persistence | ✅ physical API 30 + tablet API 35; CookieManager is flushed before App return |
+| User-centre cancel/back | ✅ signed production APK returns directly to 今日; no remote-history loop |
+| App back order | ✅ secondary view → 今日 → launcher |
+| Tablet landscape / portrait | ✅ 1280×800 + 800×1280 CSS viewports; `data-large=true`; no horizontal overflow |
+| Core-flow crashes / fatal exceptions | ✅ no ANR, input-dispatch timeout or fatal exception in scoped logs |
 
 **Persistence recovery**, run as a controlled experiment because it is the one
 failure that would cost a student real work:
@@ -201,20 +205,17 @@ failure that would cost a student real work:
 
 The record was restored from SharedPreferences, which is exactly what §6 is for.
 
-### Not verified
+### Remaining device coverage
 
-- **Authenticated sync to the user centre.** The login surface and the
-  anonymous path were checked, but signing in needs real Seiue credentials, so
-  the authenticated write path and the leaderboard were not exercised on
-  device. In addition, cancelling the User Center page with the Android back
-  action still produced an input-dispatch timeout on the API 35 emulator.
-  Native login is therefore not an accepted release gate yet, regardless of
-  the working web implementation.
-- **Real hardware.** Everything above is emulator-only. Cold start, scroll
-  smoothness and haptics all need a physical device before these numbers mean
-  anything.
-- **Tablet two-pane.** The layout rule is in place and exercised by resizing on
-  the web, but no tablet AVD was run.
+- The phone gate is real hardware; the tablet gate is a dedicated Pixel Tablet
+  AVD. No physical tablet was available, so GPU/thermal behaviour on real
+  tablet hardware is not claimed.
+- API 23, 28 and 33 remain future compatibility-matrix checks. The release
+  exercised the ANR fix on physical API 30 and tablet API 35.
+- The real-account flow ran on the v1.1.1 debug acceptance build so the WebView
+  could be inspected without exposing credentials. The signed production build
+  from the same v1.1.1 source separately passed upgrade, launch and User Center
+  cancellation/back checks with WebView debugging disabled.
 
 ### Checklist for future releases
 

@@ -2,7 +2,7 @@
 
 Last verified: 2026-07-28
 Package: `net.bdfz.lunyu`
-Current release: `1.1.0` (`versionCode 2`)
+Current release: `1.1.1` (`versionCode 3`)
 Minimum / target Android: API 23 / API 35
 
 ## 1. Source of truth and ownership
@@ -136,21 +136,26 @@ Anonymous/offline checks and unit/static tests stay credential-free. “Use the
 env account” applies whenever a gate claims login, authenticated sync, account
 return, sign-out or cross-restart server persistence.
 
-Current 2026-07-28 result:
+Current 2026-07-28 v1.1.1 result:
 
-- production Web login and one minimal `q0001:meaning` completion/projection
-  canary passed;
-- on the API 35 emulator, the real login was accepted and the session,
-  authenticated UI, progress/event writes and server readback all survived a
-  force-stop and cold relaunch;
-- the first-login return gate did not pass: User Center ignored the supplied
-  `returnTo`, landed on `#/seiue/assignments`, and repeated Android back
-  navigation produced an input-dispatch ANR;
-- a physical phone and tablet have not been accepted.
+- the canonical env account passed login, automatic App return, authenticated
+  UI, progress/event writes, server readback and immediate cold-restart
+  persistence on a physical OnePlus IN2020 (Android 11 / API 30);
+- the same authenticated chain passed on a Pixel Tablet API 35 AVD, including
+  both 1280×800 and 800×1280 CSS viewports with no horizontal overflow;
+- User Center cancellation returns directly to the bundled App, and the App
+  back sequence is secondary view → 今日 → exit; scoped logs contained no ANR,
+  input-dispatch timeout or fatal exception;
+- the signed v1.1.1 APK upgraded over v1.1.0 with the first-install timestamp
+  unchanged and a paper-theme non-scoring canary preserved;
+- the real-account checks ran on the v1.1.1 debug acceptance build so WebView
+  state could be read without exposing credentials. The signed production APK
+  separately passed upgrade, launch and User Center cancellation/back checks
+  with WebView debugging disabled.
 
-Therefore authenticated persistence/sync is verified on the emulator, but the
-interactive native login-return flow and physical-device gate remain blocked.
-Do not call this release fully production-ready until both pass.
+Physical-tablet hardware is not available in this run; tablet compatibility is
+accepted on the dedicated Pixel Tablet API 35 AVD, not claimed as a real
+tablet.
 
 ## 6. R2 self-update publication
 

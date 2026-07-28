@@ -76,8 +76,8 @@ Run it with `npm run check:bank`.
 
 ## Install
 
-Download `lunyu-battle-v1.1.0.apk` from the
-[R2 release channel](https://img.bdfz.net/apps/lunyu-battle/releases/v1.1.0/ee0e228e/lunyu-battle-v1.1.0.apk)
+Download `lunyu-battle-v1.1.1.apk` from the
+[R2 release channel](https://img.bdfz.net/apps/lunyu-battle/releases/v1.1.1/b186c2a651c1/lunyu-battle-v1.1.1.apk)
 or the [GitHub Releases](../../releases) page and open it on the device.
 
 Android will warn that the app comes from outside the Play Store. To proceed:
@@ -94,16 +94,16 @@ Phones and tablets are both supported.
 before installing:
 
 ```bash
-shasum -a 256 lunyu-battle-v1.1.0.apk
+shasum -a 256 lunyu-battle-v1.1.1.apk
 ```
 
 Expected SHA-256:
-`ee0e228e8961547366cadeafc3ca52554caee6d63d7fe71dda34eb45f7167cab`.
+`b186c2a651c1a930808e7c5feca41c60794f8258ce987819859a67b061517e22`.
 
 The signing certificate's SHA-256 fingerprint is
 `AF:5D:C4:CE:99:3B:86:58:19:53:F2:6C:B5:D1:DD:39:5A:74:D8:91:C0:2E:D7:B9:9D:DF:F8:AC:63:9E:81:A2`.
 
-Version 1.1.0 checks for updates at launch, when returning to the foreground,
+Version 1.1.1 checks for updates at launch, when returning to the foreground,
 and on demand under **我 → 應用更新**. The app validates the update schema,
 package id, monotonically increasing version code, HTTPS host, APK byte size
 and SHA-256 metadata before offering a user-initiated download. It never

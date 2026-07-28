@@ -4,8 +4,8 @@ import { Preferences } from "@capacitor/preferences";
 import { isNative, onAppStateChange } from "./platform";
 
 export const UPDATE_MANIFEST_URL = "https://img.bdfz.net/apps/lunyu-battle/latest.json";
-export const CURRENT_VERSION = "1.1.0";
-export const CURRENT_VERSION_CODE = 2;
+export const CURRENT_VERSION = "1.1.1";
+export const CURRENT_VERSION_CODE = 3;
 
 const APP_ID = "net.bdfz.lunyu";
 const LAST_CHECK_KEY = "lunyu-update-last-check";
