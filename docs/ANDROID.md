@@ -26,9 +26,10 @@ student is never offered a button that leads to an empty screen.
 
 ## 2. Navigation
 
-A five-item bottom tab bar — 今日 · 學程 · 對戰 · 圖譜 · 我 — because thumb
-reach on a phone is the bottom third of the screen, and because a persistent
-bar makes the app's whole surface legible at a glance.
+A four-item bottom tab bar — 今日 · 學程 · 圖譜 · 我 — keeps the daily task,
+route, knowledge map and personal record visible without turning 對戰 into a
+second way to enter the same learning flow. Challenges start from 今日 or the
+route and replace the tab bar with three explicit controls: 牌組 · 證據 · 返回.
 
 **Hardware back** is handled explicitly, in the order an Android user expects:
 
@@ -138,11 +139,25 @@ Also: R8 with `shrinkResources` on release builds, and
 `prefers-reduced-motion` respected from the system setting rather than a
 bespoke in-app toggle.
 
-## 9. Test matrix
+## 9. Self-update
+
+The native build reads
+`https://img.bdfz.net/apps/lunyu-battle/latest.json` at launch, after returning
+to the foreground, and on demand. Automatic checks are limited to once every
+six hours. The manifest is capped at 16 KiB and must match the
+`bdfz-android-update-v1` schema, package id `net.bdfz.lunyu`, a higher numeric
+version code, Android API floor, exact byte size, SHA-256 and a fixed
+`img.bdfz.net/apps/lunyu-battle/` HTTPS APK path.
+
+The app offers the download through a user-visible browser surface. It does not
+silently download, request unknown-sources permission, or install in the
+background. Publishing and rollback order is defined in `docs/OPERATIONS.md`.
+
+## 10. Test matrix
 
 Run before every release.
 
-### v1.0.0 results
+### v1.1.0 results
 
 Tested on an Android 15 (API 35) emulator, Pixel 6 profile, arm64, **software
 rendering (SwiftShader)**. Timings below are therefore a floor, not a
@@ -151,25 +166,29 @@ substantially faster.
 
 | Test | Result |
 |---|---|
-| APK installs on a clean device | ✅ `Success`, ~1.9s |
+| Upgrade from installed v1.0.0 | ✅ `adb install -r`; first-install time unchanged |
 | Signature | ✅ v1 + v2 + v3 schemes verify |
 | Launcher name / icon | ✅ 義戰論語, adaptive icon |
 | First launch with no account | ✅ reaches 今日, anonymous |
+| Black / paper themes | ✅ black `#000` / `rgb(237,237,237)` text; paper `#fff` / `rgb(30,30,30)` text |
+| Simplified navigation | ✅ 今日 · 學程 · 圖譜 · 我; challenge has 牌組 · 證據 · 返回 |
 | 今日 shows rank, progress, quests, next goal | ✅ |
 | Goal button enters the arena on the right passage | ✅ 學而 1.1 |
 | Gate presents a question and accepts an answer | ✅ 通文 and 辨惑 both verified |
 | Per-option diagnosis on a wrong answer | ✅ all distractors show their `why` |
 | Concept-routed items labelled | ✅ `概念題 · 不限本章` renders |
 | Auto-advance to the next gate | ✅ |
-| Progress survives force-stop + relaunch | ✅ 40→39 gates, streak 1, quest 1/12 |
+| Progress survives upgrade + relaunch | ✅ streak 1 and 攻錯 1 retained from v1.0.0 |
 | **Progress survives a localStorage wipe** | ✅ see below |
 | 學程 / 圖譜 / 我 render and navigate | ✅ |
 | Back button order (§2) | ✅ closes challenge, then leaves arena |
 | Rotation preserves state | ✅ landscape reflows, same question |
 | Airplane mode | ✅ launches, studies, answers; no crash, no dialog |
-| Login surface | ✅ 訪客 state, Seiue 登錄 button, "可不登錄遊玩" |
-| Cold start | ⚠️ 3.8–8.9s on software rendering (see note above) |
-| Crashes / fatal exceptions | ✅ none in logcat across the run |
+| Update manifest | ✅ installed v1.1.0 reports 已是最新版 and exposes `ee0e228e8961…` / 12.0 MB |
+| Airplane-mode cold start | ✅ bundled app, four tabs and daily work render with `navigator.onLine=false` |
+| Login surface | ⚠️ return URL reaches `my.bdfz.net` correctly; no real credential was used |
+| Core-flow crashes / fatal exceptions | ✅ none after removing the full-page grayscale compositor filter |
+| User-centre cancel/return on the API 35 emulator | ❌ one unresolved input-dispatch ANR; do not claim native login acceptance |
 
 **Persistence recovery**, run as a controlled experiment because it is the one
 failure that would cost a student real work:
@@ -187,7 +206,10 @@ The record was restored from SharedPreferences, which is exactly what §6 is for
 - **Authenticated sync to the user centre.** The login surface and the
   anonymous path were checked, but signing in needs real Seiue credentials, so
   the authenticated write path and the leaderboard were not exercised on
-  device. The same code is live and working on the web edition.
+  device. In addition, cancelling the User Center page with the Android back
+  action still produced an input-dispatch timeout on the API 35 emulator.
+  Native login is therefore not an accepted release gate yet, regardless of
+  the working web implementation.
 - **Real hardware.** Everything above is emulator-only. Cold start, scroll
   smoothness and haptics all need a physical device before these numbers mean
   anything.
@@ -213,6 +235,8 @@ The record was restored from SharedPreferences, which is exactly what §6 is for
 **Login**
 - [ ] anonymous play works with no account
 - [ ] sign-in opens the user centre
+- [ ] Android back cancels User Center without ANR on API 23, 28, 33 and 35
+- [ ] real authenticated return lands back in the app
 - [ ] signing out leaves local progress intact
 
 **Data sync**
@@ -235,3 +259,10 @@ The record was restored from SharedPreferences, which is exactly what §6 is for
 - [ ] back button follows the order in §2
 - [ ] rotation preserves state
 - [ ] corrupted save file falls back to a fresh profile instead of crashing
+
+**Update**
+- [ ] `npm run verify:release` matches APK bytes and immutable R2 URL
+- [ ] current build reports 已是最新版
+- [ ] a higher test manifest offers a download and a lower/equal code does not
+- [ ] foreground check respects the six-hour interval
+- [ ] offline update failure is non-blocking

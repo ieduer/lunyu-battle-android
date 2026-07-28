@@ -1,0 +1,24 @@
+{
+  "rules": [
+    {
+      "allowed": {
+        "origins": [
+          "https://ly.bdfz.net"
+        ],
+        "methods": [
+          "GET",
+          "HEAD"
+        ],
+        "headers": [
+          "Content-Type"
+        ]
+      },
+      "exposeHeaders": [
+        "Content-Length",
+        "ETag",
+        "Last-Modified"
+      ],
+      "maxAgeSeconds": 3600
+    }
+  ]
+}

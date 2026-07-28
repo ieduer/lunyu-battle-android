@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { onBack, tap } from "./native/platform";
-import { CalendarCheck, Gem, Route, ScrollText, Swords, User, Waypoints } from "lucide-react";
+import { ArrowLeft, CalendarCheck, Gem, Route, ScrollText, User, Waypoints } from "lucide-react";
 import { TopBar } from "./components/shell/TopBar";
 import { DuelHud } from "./components/arena/DuelHud";
 import { QuoteTablet } from "./components/quote/QuoteTablet";
@@ -18,6 +18,7 @@ import { TodayView } from "./components/views/TodayView";
 import { PathView } from "./components/views/PathView";
 import { MapView } from "./components/views/MapView";
 import { MeView } from "./components/views/MeView";
+import { AppUpdateBanner } from "./components/update/AppUpdate";
 import { useGame } from "./state/GameProvider";
 import type { ViewId } from "./state/duelStore";
 
@@ -26,7 +27,6 @@ type Drawer = "none" | "deck" | "evidence";
 const NAV: Array<{ id: ViewId; label: string; icon: typeof CalendarCheck }> = [
   { id: "today", label: "今日", icon: CalendarCheck },
   { id: "path", label: "學程", icon: Route },
-  { id: "duel", label: "對戰", icon: Swords },
   { id: "map", label: "圖譜", icon: Waypoints },
   { id: "me", label: "我", icon: User },
 ];
@@ -129,10 +129,19 @@ export default function App() {
             <ScrollText size={15} />
             證據
           </button>
+          <button
+            onClick={() => {
+              setDrawer("none");
+              actions.setView("today");
+            }}
+          >
+            <ArrowLeft size={15} />
+            返回
+          </button>
         </nav>
       )}
 
-      <nav className="tabbar" aria-label="主要導航">
+      {!inDuel && <nav className="tabbar" aria-label="主要導航">
         {NAV.map((item) => {
           const Icon = item.icon;
           const active = state.view === item.id;
@@ -143,8 +152,7 @@ export default function App() {
               aria-current={active ? "page" : undefined}
               onClick={() => {
                 void tap("select");
-                if (item.id === "duel") actions.start();
-                else actions.setView(item.id);
+                actions.setView(item.id);
               }}
             >
               <Icon size={19} />
@@ -152,8 +160,9 @@ export default function App() {
             </button>
           );
         })}
-      </nav>
+      </nav>}
 
+      <AppUpdateBanner />
       <ChallengeOverlay />
       {!state.learnMode && inDuel && <FxLayer />}
       <VictoryBanner />

@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Award, Download, History, RotateCcw } from "lucide-react";
 import { achievementStates, earnedCount, studySnapshot, analectById, quoteLabel } from "../../engine";
 import { UserPanel } from "../user/UserPanel";
+import { AppUpdatePanel } from "../update/AppUpdate";
 import { useGame } from "../../state/GameProvider";
 
 /**
@@ -32,6 +33,7 @@ export function MeView() {
       </header>
 
       <UserPanel />
+      <AppUpdatePanel />
 
       <section className="panel">
         <div className="panel-title">

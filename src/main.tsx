@@ -7,6 +7,7 @@ import "./styles/native.css";
 import { initTheme } from "./lib/theme";
 import { initNative, isNative, platform, isLargeScreen } from "./native/platform";
 import { restoreProgressFromMirror } from "./native/persistence";
+import { startAutomaticUpdateChecks } from "./native/update";
 
 initTheme();
 
@@ -38,7 +39,7 @@ async function mount() {
     </StrictMode>,
   );
 
-  void initNative();
+  void initNative().then(startAutomaticUpdateChecks);
 }
 
 if (document.readyState === "loading" && !document.getElementById("root")) {
