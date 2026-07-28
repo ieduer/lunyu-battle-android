@@ -117,11 +117,40 @@ Verify:
 - no `FATAL EXCEPTION`, `AndroidRuntime` or ANR is present in the scoped
   `logcat` run.
 
-Authenticated User Center return, sync and sign-out require an approved real
-test account and a physical-device run. As of 2026-07-28 these gates are not
-accepted: the API 35 emulator reproduced an input-dispatch ANR while cancelling
-the User Center page. Do not report native login or sync as complete until this
-row passes.
+Authenticated acceptance must use the canonical real account from
+`/Users/ylsuen/.secrets.env` by default:
+
+- require `SEIUE_USERNAME` and `SEIUE_PASSWORD`; fail closed if either is
+  missing or rejected instead of falling back to a fake account;
+- load the values only into the controlled browser/WebView login form; never
+  place them in command arguments, stdout, screenshots, recordings, reports or
+  repository files;
+- use the smallest non-scoring or idempotent learning canary, then read back the
+  browser/App state, source record and User Center projection;
+- retain the append-only evidence and report only aggregate status, never the
+  account identity or raw student content;
+- do not retry a rejected login repeatedly or trigger avoidable account
+  lockouts.
+
+Anonymous/offline checks and unit/static tests stay credential-free. “Use the
+env account” applies whenever a gate claims login, authenticated sync, account
+return, sign-out or cross-restart server persistence.
+
+Current 2026-07-28 result:
+
+- production Web login and one minimal `q0001:meaning` completion/projection
+  canary passed;
+- on the API 35 emulator, the real login was accepted and the session,
+  authenticated UI, progress/event writes and server readback all survived a
+  force-stop and cold relaunch;
+- the first-login return gate did not pass: User Center ignored the supplied
+  `returnTo`, landed on `#/seiue/assignments`, and repeated Android back
+  navigation produced an input-dispatch ANR;
+- a physical phone and tablet have not been accepted.
+
+Therefore authenticated persistence/sync is verified on the emulator, but the
+interactive native login-return flow and physical-device gate remain blocked.
+Do not call this release fully production-ready until both pass.
 
 ## 6. R2 self-update publication
 
