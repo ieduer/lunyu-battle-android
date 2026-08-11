@@ -104,10 +104,11 @@ The signing certificate's SHA-256 fingerprint is
 `AF:5D:C4:CE:99:3B:86:58:19:53:F2:6C:B5:D1:DD:39:5A:74:D8:91:C0:2E:D7:B9:9D:DF:F8:AC:63:9E:81:A2`.
 
 Version 1.1.1 checks for updates at launch, when returning to the foreground,
-and on demand under **我 → 應用更新**. The app validates the update schema,
-package id, monotonically increasing version code, HTTPS host, APK byte size
-and SHA-256 metadata before offering a user-initiated download. It never
-silently installs an APK.
+and on demand under **我 → 應用更新**. Version 1.1.3 additionally downloads the
+APK into private app storage and verifies its byte size, SHA-256, package id,
+exact higher version code and signing-certificate continuity before handing it
+to Android's replacement installer. Installation is always user-initiated and
+never silent.
 
 ## Using it offline
 

@@ -1,0 +1,17 @@
+{
+  "schema": "bdfz-android-update-v1",
+  "appId": "net.bdfz.lunyu",
+  "version": "1.1.3",
+  "versionCode": 5,
+  "minAndroidApi": 23,
+  "apkUrl": "https://img.bdfz.net/apps/lunyu-battle/releases/v1.1.3/df1dd331a742/lunyu-battle-v1.1.3.apk",
+  "sha256": "df1dd331a742cfbe1bafaa8803599c47edaadab6201430d1002f653ff959530e",
+  "size": 12574288,
+  "publishedAt": "2026-07-30T01:37:31Z",
+  "releaseNotes": [
+    "更新前驗證 APK 雜湊、大小、包名、版本與簽章",
+    "只允許相同 App 身分與相同簽章的較高版本覆蓋安裝",
+    "保留登入返回、Android 返回鍵與學習資料持久化修復"
+  ],
+  "mandatory": false
+}

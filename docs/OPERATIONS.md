@@ -1,8 +1,9 @@
 # 義戰論語 Android 運維手冊
 
-Last verified: 2026-07-28
+Last verified: 2026-07-29
 Package: `net.bdfz.lunyu`
-Current release: `1.1.1` (`versionCode 3`)
+Current public release: `1.1.1` (`versionCode 3`)
+Acceptance candidate: `1.1.3` (`versionCode 5`)
 Minimum / target Android: API 23 / API 35
 
 ## 1. Source of truth and ownership
@@ -34,7 +35,13 @@ Every Android release must:
 5. ship an R2 self-update manifest before any portal points to the APK;
 6. use a content-addressed immutable APK URL;
 7. expose a user-initiated update flow and never silently install;
-8. record exact rollback anchors and unresolved device/auth coverage.
+8. verify the downloaded APK's package, exact version, complete signer set,
+   byte size and SHA-256 before installer handoff;
+9. leave exactly one canonical installed package, `net.bdfz.lunyu`, with no
+   `.debug` or legacy sibling;
+10. pass the exact final signed bytes on one selected registered physical phone
+    and pass a reversible expanded-layout run on that same phone;
+11. record exact rollback anchors and unresolved device/auth coverage.
 
 Current signing certificate SHA-256:
 
@@ -104,6 +111,20 @@ adb shell dumpsys package net.bdfz.lunyu \
   | rg 'versionCode|versionName|firstInstallTime|lastUpdateTime'
 ```
 
+Pin every command to the intended device. Select and record one mandatory phone
+gate by hardware serial:
+
+- OnePlus LE2120, hardware serial `c5467d2b`; or
+- OnePlus IN2020, hardware serial `6393cccf`.
+
+The final signed APK must pass on the selected phone from a prior production
+installation. If that phone is unavailable or fails, publication is blocked.
+The second phone and emulators are supplemental. On the same selected phone,
+capture size/density/rotation/font/global and per-network proxy/keep-awake,
+apply a reversible expanded layout with App-observed maxWidth at least 840dp,
+test 200% font, portrait, landscape and multi-window, then restore and read back
+every captured setting.
+
 Verify:
 
 - first-install time is unchanged;
@@ -114,6 +135,12 @@ Verify:
 - force-stop/relaunch persists progress;
 - airplane-mode cold start keeps the learning flow usable;
 - the update panel reports current or a valid higher release;
+- the App's own update flow downloads and verifies the candidate, Android says
+  **Update**, and the installed base APK matches public R2 bytes;
+- `firstInstallTime`, app-data inode, canonical account session, progress,
+  outbox and content version survive on the selected phone;
+- `pm list packages` contains exactly `net.bdfz.lunyu`, never
+  `net.bdfz.lunyu.debug` or another legacy sibling;
 - no `FATAL EXCEPTION`, `AndroidRuntime` or ANR is present in the scoped
   `logcat` run.
 
@@ -153,9 +180,22 @@ Current 2026-07-28 v1.1.1 result:
   separately passed upgrade, launch and User Center cancellation/back checks
   with WebView debugging disabled.
 
-Physical-tablet hardware is not available in this run; tablet compatibility is
-accepted on the dedicated Pixel Tablet API 35 AVD, not claimed as a real
-tablet.
+The historical Pixel Tablet API 35 AVD is supplemental compatibility evidence
+only. Promotion requires the selected physical phone to pass the reversible
+expanded-layout and settings-restore gate above.
+
+Current 2026-07-29 v1.1.3 emulator checkpoint:
+
+- the exact public candidate is `12,574,288` bytes, SHA-256
+  `df1dd331a742cfbe1bafaa8803599c47edaadab6201430d1002f653ff959530e`;
+- the native verifier accepted only the same package, signer and higher code;
+- Android displayed an **Update** action, not a new install;
+- the in-App code 4 → code 5 replacement preserved `firstInstallTime`, app-data
+  inode and the paper-theme canary, with one canonical package and no debug
+  sibling;
+- cold start and system Back completed with no scoped fatal or ANR rows;
+- one selected physical phone, real env-account return/sync, and the same-phone
+  reversible expanded-layout/settings-restore gate remain release blockers.
 
 ## 6. R2 self-update publication
 
@@ -288,3 +328,21 @@ content-addressed APK to roll back.
 
 Current rollback anchors are recorded in the canonical operations report and
 must be refreshed after every deployment.
+
+## 11. Resource location and restore
+
+- Canonical Android source: `/Users/ylsuen/CF/lunyu-battle-android`.
+- The accepted source commit, signed APK, signing fingerprint, immutable R2
+  object, `latest.json`, GitHub release, and portal links form one release
+  receipt; none alone is a complete restore authority.
+- Signing material remains in the approved secret/signing location and must
+  never be copied into this manual, reports, chat, or Git.
+- Before deleting any local release artifact, record its exact byte count and
+  SHA-256, prove R2 and GitHub download equality, perform an isolated source
+  checkout/build or accepted artifact restore, and update `PROJECT_STATE.md`.
+- No path-preserving archive receipt is asserted by this section. Until an
+  accepted receipt and tested hydrate command are recorded, local source and
+  unique signing/release evidence must remain in place.
+- Restore verification repeats static checks, signer/package/version checks,
+  immutable download equality, install/in-place-upgrade acceptance, and both
+  portal readbacks before the restored release can be used.

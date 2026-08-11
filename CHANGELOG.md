@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.3 — acceptance candidate
+
+### Android update integrity
+
+- Downloads update candidates into private app storage and verifies immutable
+  URL, byte size, SHA-256, package id, exact higher `versionCode` and signer
+  continuity before opening Android's replacement installer.
+- Rejects redirects, untrusted hosts, non-APK responses, truncated or oversized
+  files, different packages, reused/downgraded version codes and signer drift.
+- Preserves a single installed identity (`net.bdfz.lunyu`) instead of creating
+  a second App.
+
+### Lifecycle stability
+
+- Moves WebView-origin validation onto the Android UI thread, closing the
+  updater-triggered fatal exception found during device acceptance.
+- Accepts only finite integral JavaScript bridge numbers, closing the
+  manifest-to-native rejection found in the next acceptance pass.
+- Retains the v1.1.1 login-return and Android Back/ANR repair.
+
+The immutable APK and private acceptance manifest are staged, but the public
+update pointer remains on v1.1.1 until one selected registered physical phone
+passes the exact final candidate plus a reversible same-phone expanded-layout
+run, with every changed device setting restored and read back.
+
 ## 1.0.0 — 2026-07-28
 
 First Android release, alongside a rebuild of the learning system shared with

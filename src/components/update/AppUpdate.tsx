@@ -12,8 +12,10 @@ function statusText(state: UpdateState): string {
   switch (state.phase) {
     case "checking":
       return "正在檢查…";
+    case "preparing":
+      return state.message || "正在下載並驗證 APK…";
     case "available":
-      return `有新版 v${state.manifest?.version}`;
+      return state.message || `有新版 v${state.manifest?.version}`;
     case "current":
       return "已是最新版";
     case "offline":
@@ -41,7 +43,11 @@ export function AppUpdatePanel() {
       </div>
       <p>{statusText(state)}</p>
       <div className="update-actions">
-        <button type="button" onClick={() => void checkForUpdate(true)} disabled={state.phase === "checking"}>
+        <button
+          type="button"
+          onClick={() => void checkForUpdate(true)}
+          disabled={state.phase === "checking" || state.phase === "preparing"}
+        >
           <RefreshCw size={14} />
           立即檢查
         </button>

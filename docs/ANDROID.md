@@ -1,9 +1,11 @@
 # Android edition — design notes
 
-This is not a WebView pointed at ly.bdfz.net. The learning engine and the
-question bank are shared with the web edition, but everything the student
-touches on a phone was decided separately. This document records those
-decisions and why they were made.
+This release line is a bundled Capacitor/WebView client, not a remote URL
+wrapper: the learning engine, corpus and question bank ship inside the APK, and
+the phone/tablet interaction was designed separately. It does not satisfy the
+workspace's native-core standard for a new or materially rebuilt App; that
+architectural limitation must remain explicit until a true platform-native
+successor is accepted.
 
 ---
 
@@ -149,9 +151,12 @@ six hours. The manifest is capped at 16 KiB and must match the
 version code, Android API floor, exact byte size, SHA-256 and a fixed
 `img.bdfz.net/apps/lunyu-battle/` HTTPS APK path.
 
-The app offers the download through a user-visible browser surface. It does not
-silently download, request unknown-sources permission, or install in the
-background. Publishing and rollback order is defined in `docs/OPERATIONS.md`.
+From v1.1.3 onward, the App downloads a candidate into its private cache, then
+fails closed unless all of these match: exact immutable URL pattern, byte size,
+SHA-256, package id, exact higher `versionCode`, and the complete installed
+signer set. Only then does it open Android's per-source consent screen and
+replacement installer. It never silently installs or backgrounds an install.
+Publishing and rollback order is defined in `docs/OPERATIONS.md`.
 
 ## 10. Test matrix
 
@@ -207,9 +212,16 @@ The record was restored from SharedPreferences, which is exactly what §6 is for
 
 ### Remaining device coverage
 
-- The phone gate is real hardware; the tablet gate is a dedicated Pixel Tablet
-  AVD. No physical tablet was available, so GPU/thermal behaviour on real
-  tablet hardware is not claimed.
+- The historical phone gate used one real phone and the tablet result used a
+  dedicated Pixel Tablet AVD. For the current release, select and record one
+  registered physical phone (OnePlus LE2120 or OnePlus IN2020) by hardware
+  serial and run the exact signed artifact matrix there.
+- The same selected phone must run a reversible expanded-layout gate with
+  App-observed maxWidth at least 840dp, 200% font, portrait, landscape and
+  multi-window. Capture and restore size/density/rotation/font/global and
+  per-network proxy/keep-awake. The second phone and emulators are supplemental.
+- If the selected phone is unavailable or any required state fails, the release
+  remains blocked.
 - API 23, 28 and 33 remain future compatibility-matrix checks. The release
   exercised the ANR fix on physical API 30 and tablet API 35.
 - The real-account flow ran on the v1.1.1 debug acceptance build so the WebView
@@ -224,6 +236,11 @@ The record was restored from SharedPreferences, which is exactly what §6 is for
 - [ ] launcher icon and name (義戰論語) correct
 - [ ] first launch reaches 今日 with no network
 - [ ] upgrade over a previous version preserves progress
+- [ ] select and record OnePlus LE2120 or IN2020 by hardware serial; the exact
+      signed APK passes on that phone
+- [ ] the same phone passes reversible maxWidth ≥840dp, 200% font,
+      portrait/landscape/multi-window and complete device-setting restoration
+- [ ] the selected device has exactly `net.bdfz.lunyu` and no `.debug` or legacy variant
 
 **Core learning flow**
 - [ ] 今日 shows rank, progress, quests and a next goal
@@ -265,5 +282,10 @@ The record was restored from SharedPreferences, which is exactly what §6 is for
 - [ ] `npm run verify:release` matches APK bytes and immutable R2 URL
 - [ ] current build reports 已是最新版
 - [ ] a higher test manifest offers a download and a lower/equal code does not
+- [ ] the selected physical phone starts from a prior production version and
+      completes the in-App update with first-install time, account session and
+      data intact
+- [ ] Android describes the action as **Update**, not a new installation
+- [ ] the installed base APK on the selected phone is byte-identical to the public R2 object
 - [ ] foreground check respects the six-hour interval
 - [ ] offline update failure is non-blocking

@@ -1,17 +1,33 @@
 import { App } from "@capacitor/app";
-import { Browser } from "@capacitor/browser";
+import { registerPlugin } from "@capacitor/core";
 import { Preferences } from "@capacitor/preferences";
 import { isNative, onAppStateChange } from "./platform";
 
 export const UPDATE_MANIFEST_URL = "https://img.bdfz.net/apps/lunyu-battle/latest.json";
-export const CURRENT_VERSION = "1.1.1";
-export const CURRENT_VERSION_CODE = 3;
+export const CURRENT_VERSION = "1.1.3";
+export const CURRENT_VERSION_CODE = 5;
 
 const APP_ID = "net.bdfz.lunyu";
 const LAST_CHECK_KEY = "lunyu-update-last-check";
 const CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
 const TIMEOUT_MS = 8_000;
 const MAX_MANIFEST_BYTES = 16_384;
+
+interface VerifiedApkUpdaterPlugin {
+  install(options: {
+    appId: string;
+    version: string;
+    versionCode: number;
+    apkUrl: string;
+    sha256: string;
+    size: number;
+  }): Promise<{
+    status: "permission_required" | "installer_opened";
+    replacement: true;
+  }>;
+}
+
+const VerifiedApkUpdater = registerPlugin<VerifiedApkUpdaterPlugin>("VerifiedApkUpdater");
 
 export interface UpdateManifest {
   schema: "bdfz-android-update-v1";
@@ -30,6 +46,7 @@ export interface UpdateManifest {
 export type UpdatePhase =
   | "idle"
   | "checking"
+  | "preparing"
   | "current"
   | "available"
   | "offline"
@@ -220,11 +237,61 @@ export async function checkForUpdate(force = false): Promise<UpdateState> {
 
 export async function openAvailableUpdate(manifest = updateState.manifest): Promise<void> {
   if (!manifest) return;
-  if (isNative) {
-    await Browser.open({ url: manifest.apkUrl, toolbarColor: "#000000" });
+  if (!isNative) {
+    window.open(manifest.apkUrl, "_blank", "noopener,noreferrer");
     return;
   }
-  window.open(manifest.apkUrl, "_blank", "noopener,noreferrer");
+
+  const installed = await installedBuild();
+  if (manifest.versionCode <= installed.code) {
+    publish({
+      phase: "current",
+      installedVersion: installed.version,
+      installedVersionCode: installed.code,
+      checkedAt: Date.now(),
+      manifest,
+    });
+    return;
+  }
+
+  publish({
+    phase: "preparing",
+    installedVersion: installed.version,
+    installedVersionCode: installed.code,
+    checkedAt: updateState.checkedAt,
+    manifest,
+    message: "正在下載並驗證同包名、版本、簽名與校驗值…",
+  });
+
+  try {
+    const result = await VerifiedApkUpdater.install({
+      appId: manifest.appId,
+      version: manifest.version,
+      versionCode: manifest.versionCode,
+      apkUrl: manifest.apkUrl,
+      sha256: manifest.sha256,
+      size: manifest.size,
+    });
+    publish({
+      phase: "available",
+      installedVersion: installed.version,
+      installedVersionCode: installed.code,
+      checkedAt: updateState.checkedAt,
+      manifest,
+      message: result.status === "permission_required"
+        ? "APK 已驗證為同一應用；允許此 App 安裝後再點一次更新。"
+        : "APK 已驗證為同一應用；請在 Android 畫面確認更新。",
+    });
+  } catch (error) {
+    publish({
+      phase: "available",
+      installedVersion: installed.version,
+      installedVersionCode: installed.code,
+      checkedAt: updateState.checkedAt,
+      manifest,
+      message: error instanceof Error ? error.message : "APK 驗證或安裝準備失敗",
+    });
+  }
 }
 
 let automaticChecksStarted = false;
