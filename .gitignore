@@ -27,3 +27,6 @@ release/*.apk
 # os / editor
 .DS_Store
 *.log
+
+# task-owned browser snapshots are local evidence, not application source
+.playwright-cli/
