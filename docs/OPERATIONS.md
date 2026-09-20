@@ -1,5 +1,12 @@
 # 義戰論語 Android 運維手冊
 
+## Git source reconciliation — 2026-09-19
+
+The reviewed documentation-only source snapshot is `codex/source-preservation-20260919`. No APK build, release upload, default-branch merge or production change is part of this Git repair.
+
+[Exact source, verification and recovery receipt](/Users/ylsuen/CF/reports/operations/fleet-git-repair-20260919/REPORT.md).
+
+
 Last verified: 2026-07-29
 Package: `net.bdfz.lunyu`
 Current public release: `1.1.1` (`versionCode 3`)

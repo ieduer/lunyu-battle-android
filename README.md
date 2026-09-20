@@ -78,7 +78,7 @@ Run it with `npm run check:bank`.
 
 Download `lunyu-battle-v1.1.1.apk` from the
 [R2 release channel](https://img.bdfz.net/apps/lunyu-battle/releases/v1.1.1/b186c2a651c1/lunyu-battle-v1.1.1.apk)
-or the [GitHub Releases](../../releases) page and open it on the device.
+or the [GitHub Releases](https://github.com/ieduer/lunyu-battle-android/releases) page and open it on the device.
 
 Android will warn that the app comes from outside the Play Store. To proceed:
 

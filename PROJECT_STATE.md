@@ -1,5 +1,12 @@
 # Project State
 
+## Git source reconciliation — 2026-09-19
+
+Reviewed README release-link correction and scoped AGENTS instructions are preserved on `codex/source-preservation-20260919`; application source bytes and all runtime releases are unchanged.
+
+[Exact source, verification and recovery receipt](/Users/ylsuen/CF/reports/operations/fleet-git-repair-20260919/REPORT.md).
+
+
 Last updated: 2026-08-11 PDT
 Current version: 34d3154
 Current objective: preserve the verified Android 1.1.3 acceptance candidate without publishing it
